@@ -838,68 +838,69 @@
     });
   });
 
-  /* menu carousel: 3 cards on PC (1 on phones); the row slides one card at a time, endlessly */
+  /* menu carousel: 3 cards on PC (1 on phones). The row flows to the left continuously, like a conveyor belt,
+     and loops forever. Hovering stops it on the spot; the arrows / a swipe glide it by one card. */
+  var SECS_PER_CARD = 3.2; /* seconds for one card to pass; smaller = faster */
   function Loop(grid) {
     var track = document.createElement('div'); track.className = 'mtrack';
     while (grid.firstElementChild) track.appendChild(grid.firstElementChild);
     grid.appendChild(track);
-    var busy = false, D = 800, n = track.children.length;
-    function w() { return track.firstElementChild.offsetWidth; }
+    var n = track.children.length, off = 0, nudge = 0;
+    function w() { return track.firstElementChild.offsetWidth || 1; }
     function per() { return parseInt(getComputedStyle(grid).getPropertyValue('--per'), 10) || 1; }
-    function step() { return 1; } /* one card per move */
-    function at(x, anim) {
-      track.style.transition = anim ? 'transform ' + D + 'ms cubic-bezier(.65,0,.35,1)' : 'none';
-      track.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
+    function focus() { var k = per() + 1; Array.prototype.forEach.call(track.children, function (c, j) { var on = j < k; c.classList.toggle('is-vis', on); c.setAttribute('aria-hidden', on ? 'false' : 'true'); }); }
+    function draw() {
+      var cw = w();
+      while (off >= cw) { track.appendChild(track.firstElementChild); off -= cw; }
+      while (off < 0) { track.insertBefore(track.lastElementChild, track.firstElementChild); off += cw; }
+      track.style.transform = 'translateX(' + (-off).toFixed(2) + 'px)';
+      focus();
     }
-    /* cards in the window [from, from + per) are marked as on screen (for screen readers and the arrow position) */
-    function focus(from) { var k = per(); Array.prototype.forEach.call(track.children, function (c, j) { var on = j >= from && j < from + k; c.classList.toggle('is-vis', on); c.setAttribute('aria-hidden', on ? 'false' : 'true'); }); }
-    this.layout = function () { if (!busy) { at(0, false); focus(0); } };
+    this.layout = function () { off = 0; nudge = 0; draw(); };
     this.layout();
-    this.next = function () {
-      if (busy || n < 2) return; busy = true;
-      var k = step();
-      focus(k); at(-w() * k, true);
-      setTimeout(function () { for (var i = 0; i < k; i++) track.appendChild(track.firstElementChild); at(0, false); focus(0); busy = false; }, D + 20);
+    /* dt in seconds; flow = true while the row should keep moving */
+    this.tick = function (dt, flow) {
+      if (n < 2) return;
+      var cw = w(), d = 0;
+      if (flow) d += cw / SECS_PER_CARD * dt;
+      if (nudge) { var s = nudge * Math.min(1, dt * 7); if (Math.abs(nudge - s) < 0.5) s = nudge; nudge -= s; d += s; }
+      if (d) { off += d; draw(); }
     };
-    this.prev = function () {
-      if (busy || n < 2) return; busy = true;
-      var k = step();
-      for (var i = 0; i < k; i++) track.insertBefore(track.lastElementChild, track.firstElementChild);
-      at(-w() * k, false); focus(k); void track.offsetWidth;
-      focus(0); at(0, true);
-      setTimeout(function () { busy = false; }, D + 20);
-    };
+    this.next = function () { nudge += w(); };
+    this.prev = function () { nudge -= w(); };
     var sx = null;
-    grid.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; stop(); }, { passive: true });
+    grid.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; touching = true; }, { passive: true });
     grid.addEventListener('touchend', function (e) {
+      touching = false;
       if (sx == null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
       if (Math.abs(dx) > 40) (dx < 0 ? this.next : this.prev)();
-      restart();
     }.bind(this));
   }
+  var touching = false;
   var loops = { 'tab-coffee': new Loop($('tab-coffee')), 'tab-dessert': new Loop($('tab-dessert')) };
   addEventListener('resize', function () { loops['tab-coffee'].layout(); loops['tab-dessert'].layout(); });
   function shown() { return $('tab-coffee').hidden ? 'tab-dessert' : 'tab-coffee'; }
   var mstage = document.querySelector('.mstage');
   function arrowTop() {
-    var g = $(shown()), c = g.querySelector('.card.is-vis .card__img'); if (!c) return;
+    var g = $(shown()), c = g.querySelector('.card .card__img'); if (!c) return;
     mstage.style.setProperty('--mnav-top', (c.getBoundingClientRect().top - mstage.getBoundingClientRect().top + c.offsetHeight * 0.063 + c.offsetWidth * 0.497) + 'px');
   }
-  document.querySelector('.mnav--prev').addEventListener('click', function () { loops[shown()].prev(); restart(); });
-  document.querySelector('.mnav--next').addEventListener('click', function () { loops[shown()].next(); restart(); });
+  document.querySelector('.mnav--prev').addEventListener('click', function () { loops[shown()].prev(); });
+  document.querySelector('.mnav--next').addEventListener('click', function () { loops[shown()].next(); });
   addEventListener('resize', arrowTop); addEventListener('load', function () { loops[shown()].layout(); arrowTop(); }); arrowTop();
 
-  /* auto-advance while the menu is on screen; pauses on hover / touch */
-  var auto = null, menuVisible = false, hover = false;
-  function stop() { clearInterval(auto); auto = null; }
-  function restart() {
-    stop();
-    if (!menuVisible || hover || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    auto = setInterval(function () { if (!document.hidden) loops[shown()].next(); }, 2800);
-  }
-  mstage.addEventListener('mouseenter', function () { hover = true; stop(); });
-  mstage.addEventListener('mouseleave', function () { hover = false; restart(); });
-  new IntersectionObserver(function (es) { menuVisible = es[0].isIntersecting; restart(); }, { threshold: 0.35 }).observe(mstage);
+  /* the flow runs while the menu is on screen; it stops on hover / touch */
+  var menuVisible = false, hover = false, lastT = 0;
+  function restart() {} /* kept for the tab buttons; the flow loop below never stops */
+  mstage.addEventListener('mouseenter', function () { hover = true; });
+  mstage.addEventListener('mouseleave', function () { hover = false; });
+  new IntersectionObserver(function (es) { menuVisible = es[0].isIntersecting; }, { threshold: 0.1 }).observe(mstage);
+  (function frame(t) {
+    var dt = lastT ? Math.min((t - lastT) / 1000, 0.1) : 0; lastT = t;
+    var flow = menuVisible && !hover && !touching && !document.hidden; /* flows even with Windows 'animation effects' off, as requested */
+    loops[shown()].tick(dt, flow);
+    requestAnimationFrame(frame);
+  })(0);
 
   /* mobile drawer */
   var drawer = $('drawer'), burger = $('burger');
