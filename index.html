@@ -252,9 +252,9 @@
   #stores .h2 { color: #2B231C; }
   .sub { margin: 14px 0 0; color: #6E6256; }
   .bar { width: 60px; height: 1px; background: #2B231C; margin: 28px auto; }
-  .dbtn { display: inline-block; text-decoration: none; padding: 16px 44px; border-radius: 14px; background: none; border: 1px solid #3A322C; color: #3A322C; font-weight: 600; transition: background .2s, color .2s; } /* line only */
+  .dbtn { display: inline-block; text-decoration: none; padding: 16px 44px; border-radius: 14px; background: none; border: 2px solid #3A322C; color: #3A322C; font-size: calc(1rem + 2px); font-weight: 600; transition: background .2s, color .2s; } /* line only */
   .dbtn:hover { background: #3A322C; color: #fff; }
-  .marquee { margin-top: 106px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .marquee { margin-top: 56px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
   .track { display: flex; gap: 42px; width: max-content; animation: flow 42s linear infinite; }
   .marquee:hover .track { animation-play-state: paused; }
   @keyframes flow { to { transform: translateX(calc(-50% - 21px)); } }
@@ -264,7 +264,8 @@
   .store figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 12px; background: rgba(45,38,32,.84); color: #fff; font-weight: 600; font-size: 1rem; }
   .store figcaption { font-size: calc(1.17rem - 2px); }
   .store figcaption small, #stores .sub, #stores .bar { display: none; }
-  .stores__gap { height: 32px; }
+  .stores__gap { height: 0; }
+  .stores__btn { margin-top: 56px; }
 
   /* section 4 — franchise */
   #franchise { position: relative; min-height: 640px; height: 88vh; color: #fff; display: grid; place-items: center; text-align: center; overflow: hidden; }
@@ -577,9 +578,11 @@
   <div class="wrap">
     <h2 class="h2 reveal">그래비티 가맹점</h2>
     <div class="stores__gap"></div>
-    <a class="dbtn" href="https://map.naver.com/p/search/%EA%B7%B8%EB%9E%98%EB%B9%84%ED%8B%B0%20%EC%BB%A4%ED%94%BC" target="_blank" rel="noopener">가까운 매장 찾기</a>
   </div>
   <div class="marquee"><div class="track" id="track"><figure class="store"><img src="assets/img/st1.webp" alt="그래비티 신방통정점" loading="lazy"><figcaption>그래비티 신방통정점</figcaption></figure><figure class="store"><img src="assets/img/st2.webp" alt="그래비티 천안 ○○점" loading="lazy"><figcaption>그래비티 천안 ○○점</figcaption></figure><figure class="store"><img src="assets/img/st3.webp" alt="그래비티 아산 ○○점" loading="lazy"><figcaption>그래비티 아산 ○○점</figcaption></figure><figure class="store"><img src="assets/img/st4.webp" alt="그래비티 ○○점" loading="lazy"><figcaption>그래비티 ○○점</figcaption></figure></div></div>
+  <div class="wrap stores__btn">
+    <a class="dbtn" href="https://map.naver.com/p/search/%EA%B7%B8%EB%9E%98%EB%B9%84%ED%8B%B0%20%EC%BB%A4%ED%94%BC" target="_blank" rel="noopener">가까운 매장 찾기</a>
+  </div>
 </section>
 
 <!-- SECTION 4 · FRANCHISE -->
