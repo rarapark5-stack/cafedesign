@@ -141,7 +141,8 @@
   @media (max-width: 768px) { .mstage { --spv: 2; --gap: 20px; } }
   .grid { overflow: visible; touch-action: pan-y; position: relative; left: 50%; width: min(1480px, calc(100vw - 40px)); translate: -50% 0; }
   .grid[hidden] { display: none; }
-  .mtrack { display: flex; gap: var(--gap); width: max-content; will-change: transform; animation: cardIn .6s ease both; }
+  .mtrack { display: flex; gap: var(--gap); width: max-content; will-change: transform; }
+  .grid:not([hidden]) { animation: cardIn .6s ease backwards; } /* entrance on the box, so it never blocks the slide */
   .card { flex: 0 0 var(--cw); } /* every menu the same size, never faded */
   .card .card__img img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
   @keyframes cardIn { from { opacity: 0; transform: translateY(16px); } }
@@ -847,6 +848,11 @@
      Hovering stops it; the arrows / a swipe move it by one card. */
   var MOVE_MS = 800;   /* how long one glide takes (reference: speed 800) */
   var STAY_MS = 3000;  /* how long a menu rests in the centre (reference: autoplay delay 3000) */
+  function ease(x) { /* CSS 'ease' = cubic-bezier(.25,.1,.25,1) */
+    var a = 0, b = 1, t = x;
+    for (var i = 0; i < 20; i++) { t = (a + b) / 2; var bx = 3 * .25 * t * (1 - t) * (1 - t) + 3 * .25 * t * t * (1 - t) + t * t * t; if (bx < x) a = t; else b = t; }
+    return 3 * .1 * t * (1 - t) * (1 - t) + 3 * 1 * t * t * (1 - t) + t * t * t;
+  }
   function Loop(grid) {
     var track = document.createElement('div'); track.className = 'mtrack';
     while (grid.firstElementChild) track.appendChild(grid.firstElementChild);
@@ -854,9 +860,20 @@
     var busy = false, n = track.children.length, C = Math.floor((n - 1) / 2); /* index of the centre card */
     function stepW() { var c = track.children[0], c2 = track.children[1]; return c2 ? c2.offsetLeft - c.offsetLeft : c.offsetWidth; }
     function base() { var c = track.children[C]; return grid.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2); }
+    /* the glide is drawn frame by frame (requestAnimationFrame), so it always slides smoothly,
+       whatever the browser / Windows animation settings are */
+    var cur = 0, raf = 0;
+    function put(x) { cur = x; track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
     function at(x, anim) {
-      track.style.transition = anim ? 'transform ' + MOVE_MS + 'ms ease' : 'none';
-      track.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
+      cancelAnimationFrame(raf);
+      if (!anim) { put(x); return; }
+      var from = cur, t0 = null;
+      raf = requestAnimationFrame(function f(t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / MOVE_MS);
+        put(from + (x - from) * ease(k));
+        if (k < 1) raf = requestAnimationFrame(f);
+      });
     }
     function mark(ci) { Array.prototype.forEach.call(track.children, function (c, j) { var on = j === ci; c.classList.toggle('is-center', on); c.classList.toggle('is-vis', on); c.setAttribute('aria-hidden', on ? 'false' : 'true'); }); }
     /* card width = (box width - gaps) / cards per view, like Swiper's slidesPerView */
