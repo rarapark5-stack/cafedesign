@@ -180,8 +180,8 @@
   function num(v) { return Math.round(parseFloat(v) * 1000) / 1000; }
   /* 크기·위치는 화면마다 따로, 굵기·자간·행간·정렬·색은 PC 값이 모바일에도 내려가요(모바일에서 바꾸면 모바일만) */
   function decls(it, o, m) {
-    var share = [], own = [], u = function (x) { return m === 'pc' ? 'calc(' + num(x) + ' * 1vw / 19.2)' : num(x) + 'px'; };
-    if (o.size != null && o.size !== '') own.push('font-size:' + (m === 'pc' ? 'clamp(' + num(o.size * 0.5) + 'px, calc(' + num(o.size) + ' * 1vw / 19.2), ' + num(o.size * 1.6) + 'px)' : num(o.size) + 'px'));
+    var share = [], own = [], u = function (x) { return m === 'pc' ? 'calc(' + num(x) + ' * var(--u, 1px))' : num(x) + 'px'; };
+    if (o.size != null && o.size !== '') own.push('font-size:' + (m === 'pc' ? 'clamp(' + num(o.size * 0.5) + 'px, calc(' + num(o.size) + ' * var(--u, 1px)), ' + num(o.size * 1.6) + 'px)' : num(o.size) + 'px'));
     if (o.w != null && o.w !== '') share.push('font-weight:' + num(o.w));
     if (o.ls != null && o.ls !== '') share.push('letter-spacing:' + num(o.ls) + 'em');
     if (o.lh != null && o.lh !== '') share.push('line-height:' + num(o.lh));
