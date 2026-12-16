@@ -137,8 +137,7 @@
   .grid { --per: 3; overflow: hidden; touch-action: pan-y; }
   .grid[hidden] { display: none; }
   .mtrack { display: flex; will-change: transform; animation: cardIn .6s ease both; }
-  .card { flex: 0 0 calc(100% / var(--per)); opacity: 0; transition: opacity .75s ease; }
-  .card.is-vis { opacity: 1; }
+  .card { flex: 0 0 calc(100% / var(--per)); } /* every card stays visible while the row slides (no fade) */
   .card .card__img img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
   @keyframes cardIn { from { opacity: 0; transform: translateY(16px); } }
   .card__img { position: relative; width: 80%; margin: 0 auto; aspect-ratio: 304 / 380; }
@@ -839,20 +838,20 @@
     });
   });
 
-  /* menu carousel: a page of 3 cards on PC (1 on phones); the arrows slide in the next page (endless) */
+  /* menu carousel: 3 cards on PC (1 on phones); the row slides one card at a time, endlessly */
   function Loop(grid) {
     var track = document.createElement('div'); track.className = 'mtrack';
     while (grid.firstElementChild) track.appendChild(grid.firstElementChild);
     grid.appendChild(track);
-    var busy = false, D = 750, n = track.children.length;
+    var busy = false, D = 800, n = track.children.length;
     function w() { return track.firstElementChild.offsetWidth; }
     function per() { return parseInt(getComputedStyle(grid).getPropertyValue('--per'), 10) || 1; }
-    function step() { return Math.min(per(), n - 1); }
+    function step() { return 1; } /* one card per move */
     function at(x, anim) {
-      track.style.transition = anim ? 'transform ' + D + 'ms cubic-bezier(.45,.05,.25,1)' : 'none';
+      track.style.transition = anim ? 'transform ' + D + 'ms cubic-bezier(.65,0,.35,1)' : 'none';
       track.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
     }
-    /* cards in the window [from, from + per) are shown; the rest fade out */
+    /* cards in the window [from, from + per) are marked as on screen (for screen readers and the arrow position) */
     function focus(from) { var k = per(); Array.prototype.forEach.call(track.children, function (c, j) { var on = j >= from && j < from + k; c.classList.toggle('is-vis', on); c.setAttribute('aria-hidden', on ? 'false' : 'true'); }); }
     this.layout = function () { if (!busy) { at(0, false); focus(0); } };
     this.layout();
@@ -896,7 +895,7 @@
   function restart() {
     stop();
     if (!menuVisible || hover || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    auto = setInterval(function () { if (!document.hidden) loops[shown()].next(); }, 3600);
+    auto = setInterval(function () { if (!document.hidden) loops[shown()].next(); }, 2800);
   }
   mstage.addEventListener('mouseenter', function () { hover = true; stop(); });
   mstage.addEventListener('mouseleave', function () { hover = false; restart(); });
