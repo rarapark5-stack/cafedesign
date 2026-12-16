@@ -54,7 +54,9 @@
   .hd.is-solid { background: rgba(11,9,8,.86); backdrop-filter: blur(10px); color: #F4EFE6; box-shadow: 0 1px 0 rgba(217,164,65,.18); }
   .hd__logo { display: block; width: 128px; color: inherit; }
   .hd__logo svg { width: 100%; height: auto; display: block; }
-  .hd__nav { display: flex; gap: 30px; margin-left: auto; font-size: .95rem; font-weight: 500; }
+  .hd__nav { position: absolute; left: 50%; translate: -50% 0; display: flex; gap: 30px; font-size: .95rem; font-weight: 500; white-space: nowrap; } /* menu in the middle */
+  .hd__cta { margin-left: auto; }
+  @media (max-width: 1024px) { .hd__nav { gap: 22px; } }
   .hd__nav a { text-decoration: none; opacity: .85; transition: opacity .2s; }
   .hd__nav a:hover { opacity: 1; }
   .hd__cta { text-decoration: none; font-size: .9rem; font-weight: 600; padding: 10px 20px; border-radius: 999px;
@@ -308,8 +310,10 @@
     .ft__links { margin-top: 36px; gap: 22px; } .ft__copy { margin-top: 36px; padding: 0 20px; }
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 768px) { /* phones: menu moves into the ☰ button */
     .hd { height: 62px; } .hd__nav { display: none; } .hd__logo { width: 104px; } .hd__cta { display: none; } .hd__icons { display: flex; }
+  }
+  @media (max-width: 860px) {
     .c2 { left: 22px; right: 22px; top: auto; bottom: 12vh; translate: none; }
     .c5 { left: 22px; right: 22px; width: auto; top: 84px; translate: none; }
     .c5 .ctabox { position: static; margin-top: 22px; }
