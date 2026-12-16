@@ -293,18 +293,18 @@
   .skip svg { width: 11px; height: 11px; }
 
   /* footer: centred — round icon row, label + value list, policy links, copyright */
-  .ft { position: relative; z-index: 80; background: #F3EFEA; color: #7A746E; padding: 72px 0 56px; font-size: .95rem; line-height: 1.6; text-align: center; border-top: 1px solid #E4DED6; }
+  .ft { position: relative; z-index: 80; background: #F3EFEA; color: #3F3A35; padding: 72px 0 56px; font-size: .95rem; line-height: 1.6; text-align: center; border-top: 1px solid #E4DED6; }
   .ft__sns { display: flex; justify-content: center; gap: 22px; }
   .ft__sns a { width: 54px; height: 54px; border-radius: 50%; background: #E7E2DC; color: #5A5550; display: grid; place-items: center; transition: background .2s, color .2s; }
   .ft__sns a:hover { background: #2B231C; color: #F3EFEA; }
   .ft__sns svg { width: 26px; height: 26px; }
   .ft__info { margin: 52px auto 0; max-width: 1080px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 44px; }
   .ft__info span { white-space: nowrap; }
-  .ft__info b { margin-right: 10px; color: #6B655F; font-weight: 700; }
+  .ft__info b { margin-right: 10px; color: #1C1611; font-weight: 700; }
   .ft__links { margin-top: 56px; display: flex; justify-content: center; gap: 36px; }
   .ft__links a { color: #1C1611; text-decoration: none; font-size: 1rem; }
   .ft__links a:hover { text-decoration: underline; }
-  .ft__copy { margin-top: 56px; color: #9A948E; font-size: .95rem; }
+  .ft__copy { margin-top: 56px; color: #5E5852; font-size: .95rem; }
   @media (max-width: 768px) {
     .ft { padding-top: 54px; font-size: .85rem; }
     .ft__sns { gap: 14px; } .ft__sns a { width: 46px; height: 46px; } .ft__sns svg { width: 22px; height: 22px; }
@@ -604,7 +604,7 @@
 <button class="skip" id="skip" type="button" aria-label="영상 건너뛰기">영상 건너뛰기<svg viewBox="0 0 12 12" fill="currentColor"><path d="M1 1.5v9L6 6zM6 1.5v9L11 6z"/></svg></button>
 
 <footer class="ft">
-  <!-- 아래 [ ] 로 표시한 값과 링크(#)는 실제 정보로 바꿔 주세요 -->
+  <!-- 0 으로 채운 값과 링크(#)는 실제 정보로 바꿔 주세요 -->
   <nav class="ft__sns" aria-label="연락처와 SNS">
     <a href="tel:" aria-label="가맹문의 전화"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
     <a href="#" aria-label="인스타그램"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
@@ -613,13 +613,13 @@
   </nav>
   <div class="ft__info">
     <span><b>상호</b>그래비티 커피 로스터스</span>
-    <span><b>대표</b>[대표자명]</span>
+    <span><b>대표</b>홍길동</span>
     <span><b>주소</b>충남 천안시 동남구 통정2길 6-29</span>
-    <span><b>대표전화</b>[000-0000-0000]</span>
-    <span><b>가맹문의</b>[000-0000-0000]</span>
-    <span><b>사업자등록번호</b>[000-00-00000]</span>
-    <span><b>통신판매업신고번호</b>[제0000-충남천안-0000호]</span>
-    <span><b>개인정보관리책임자</b>[이름]</span>
+    <span><b>대표전화</b>000-0000-0000</span>
+    <span><b>가맹문의</b>000-0000-0000</span>
+    <span><b>사업자등록번호</b>000-00-00000</span>
+    <span><b>통신판매업신고번호</b>제0000-충남천안-0000호</span>
+    <span><b>개인정보관리책임자</b>홍길동</span>
   </div>
   <nav class="ft__links" aria-label="약관">
     <a href="#">이용약관</a><a href="#">개인정보처리방침</a><a href="#franchise">문의하기</a>
