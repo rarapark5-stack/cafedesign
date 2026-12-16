@@ -135,13 +135,14 @@
   .mnav svg { width: 100%; height: 100%; display: block; }
   .mnav--prev { left: calc(50% - var(--cw) / 2 - var(--gap) / 2 - 9px); } .mnav--next { right: calc(50% - var(--cw) / 2 - var(--gap) / 2 - 9px); }
   /* centre-focus carousel: --cw = card width, --gap = space between menus */
-  .mstage { --cw: clamp(230px, 21vw, 310px); --gap: clamp(50px, 6vw, 110px); }
-  .grid { overflow: visible; touch-action: pan-y; }
+  /* same layout as the reference (Swiper: centeredSlides, slidesPerView 4 / gap 80px on PC, 3 / 50px on tablets, 2 / 20px on phones) */
+  .mstage { --spv: 4; --gap: 80px; --cw: 290px; }
+  @media (max-width: 1024px) { .mstage { --spv: 3; --gap: 50px; } }
+  @media (max-width: 768px) { .mstage { --spv: 2; --gap: 20px; } }
+  .grid { overflow: visible; touch-action: pan-y; position: relative; left: 50%; width: min(1480px, calc(100vw - 40px)); translate: -50% 0; }
   .grid[hidden] { display: none; }
   .mtrack { display: flex; gap: var(--gap); width: max-content; will-change: transform; animation: cardIn .6s ease both; }
-  .card { flex: 0 0 var(--cw); transform: scale(.84); transform-origin: 50% 40%; transition: transform .9s cubic-bezier(.65,0,.35,1); } /* side menus a little smaller, never faded */
-  .card.is-center { transform: none; }
-  .mtrack.no-anim .card { transition: none; }
+  .card { flex: 0 0 var(--cw); } /* every menu the same size, never faded */
   .card .card__img img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
   @keyframes cardIn { from { opacity: 0; transform: translateY(16px); } }
   .card__img { position: relative; width: 80%; margin: 0 auto; aspect-ratio: 304 / 380; }
@@ -299,7 +300,6 @@
     .mstage { width: calc(100% - 64px); padding-left: 0; padding-right: 0; }
     .mnav { width: 13px; height: 28px; } .mnav--prev { left: -24px; } .mnav--next { right: -24px; }
     .tabs { gap: 12px; } .tabs button { padding: 10px 26px; font-size: .95rem; }
-    .mstage { --cw: 58vw; --gap: 22px; }
     .card__img { width: 84%; } .card__body { padding: 22px 6% 6px; } .card__body strong { font-size: 1.25rem; } .card__body span { font-size: .9rem; }
     .pick__in { grid-template-columns: 1fr; } .store { width: 260px; height: 210px; }
     .quick { top: auto; right: 0; bottom: 0; left: 0; translate: none; grid-template-columns: repeat(2, 1fr); gap: 0; transform: translateY(100%);
@@ -845,8 +845,8 @@
   /* menu carousel: one menu sits in the centre with more menus peeking on both sides.
      Every few seconds the row glides one card to the left, stops with the next menu in the centre, and so on (endless).
      Hovering stops it; the arrows / a swipe move it by one card. */
-  var MOVE_MS = 900;   /* how long one glide takes */
-  var STAY_MS = 2200;  /* how long a menu rests in the centre */
+  var MOVE_MS = 800;   /* how long one glide takes (reference: speed 800) */
+  var STAY_MS = 3000;  /* how long a menu rests in the centre (reference: autoplay delay 3000) */
   function Loop(grid) {
     var track = document.createElement('div'); track.className = 'mtrack';
     while (grid.firstElementChild) track.appendChild(grid.firstElementChild);
@@ -855,11 +855,14 @@
     function stepW() { var c = track.children[0], c2 = track.children[1]; return c2 ? c2.offsetLeft - c.offsetLeft : c.offsetWidth; }
     function base() { var c = track.children[C]; return grid.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2); }
     function at(x, anim) {
-      track.style.transition = anim ? 'transform ' + MOVE_MS + 'ms cubic-bezier(.65,0,.35,1)' : 'none';
+      track.style.transition = anim ? 'transform ' + MOVE_MS + 'ms ease' : 'none';
       track.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
     }
     function mark(ci) { Array.prototype.forEach.call(track.children, function (c, j) { var on = j === ci; c.classList.toggle('is-center', on); c.classList.toggle('is-vis', on); c.setAttribute('aria-hidden', on ? 'false' : 'true'); }); }
-    this.layout = function () { if (!busy) { at(base(), false); mark(C); } };
+    /* card width = (box width - gaps) / cards per view, like Swiper's slidesPerView */
+    function size() { var cs = getComputedStyle(mstage), k = parseFloat(cs.getPropertyValue('--spv')) || 4, g = parseFloat(cs.getPropertyValue('--gap')) || 0;
+      mstage.style.setProperty('--cw', ((grid.clientWidth - (k - 1) * g) / k).toFixed(1) + 'px'); }
+    this.layout = function () { if (!busy) { if (!grid.hidden) size(); at(base(), false); mark(C); } };
     this.layout();
     this.next = function () {
       if (busy || n < 3) return; busy = true;
@@ -885,10 +888,10 @@
       restart();
     }.bind(this));
   }
+  var mstage = document.querySelector('.mstage');
   var loops = { 'tab-coffee': new Loop($('tab-coffee')), 'tab-dessert': new Loop($('tab-dessert')) };
   addEventListener('resize', function () { loops['tab-coffee'].layout(); loops['tab-dessert'].layout(); });
   function shown() { return $('tab-coffee').hidden ? 'tab-dessert' : 'tab-coffee'; }
-  var mstage = document.querySelector('.mstage');
   function arrowTop() {
     var g = $(shown()), c = g.querySelector('.card.is-center .card__img'); if (!c) return;
     mstage.style.setProperty('--mnav-top', (c.getBoundingClientRect().top - mstage.getBoundingClientRect().top + c.offsetHeight * 0.063 + c.offsetWidth * 0.497) + 'px');
