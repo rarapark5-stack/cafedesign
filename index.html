@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>그래비티 커피 로스터스</title>
+<meta name="description" content="최고 등급의 스페셜티를 직접 로스팅하는 그래비티 커피 로스터스. 커피와 디저트처럼, 끌리는 것에는 이유가 있습니다." />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  /* English (Latin letters, numbers, punctuation) → Poppins Regular at every weight; Korean falls through to Pretendard */
+  @font-face { font-family: "Poppins EN"; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.0.8/files/poppins-latin-400-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Poppins EN"; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.0.8/files/poppins-latin-ext-400-normal.woff2") format("woff2");
+    unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Poppins EN Medium"; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.0.8/files/poppins-latin-600-normal.woff2") format("woff2"); }
+  :root, .sw-root {
+    --sw-bg: #0A0807; --sw-ink: #F4EFE6; --sw-ink-soft: #A39886; --sw-accent: #D9A441;
+    --gold: #F5962F;
+    --t-c1: 78; --t-c1-top: 50.9;
+    --t-c2-h: 67; --t-c2-p: 18; --t-c2-left: 18.75; --t-c2-top: 52.9;
+    --t-info: 19.2; --t-info-left: 44.1; --t-info-w: 29.8; --t-info-top: 30.6; --t-info-h: 31;
+    --t-c5-h: 59.5; --t-c5-p: 20.2; --t-c5-left: 18.8; --t-c5-top: 50;
+    --t-h2: 57.6; --t-roast: 103.7; --t-pick: 122.9; --t-fr: 65.3; --gold-soft: #C9A15A; --ink: #1C1611; --beige: #EFE6D8; --dark: #0B0908;
+    --sw-font-display: "Poppins EN", "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif;
+    --sw-font-body: "Poppins EN", "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { font-synthesis: none; }
+  html, body { margin: 0; background: #0A0807; color: var(--sw-ink); font-family: var(--sw-font-body); word-break: keep-all; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  /* ---------- engine chrome we don't use ---------- */
+  .sw-topbar, .sw-copylayer, .sw-route, .sw-nav { display: none !important; }
+  .sw-scene__video, .sw-scene__still { object-position: 50% 50% !important; transform: none !important; }
+  @media (max-aspect-ratio: 1/1) { .sw-scene__video, .sw-scene__still { object-position: 60% 50% !important; } }
+  .sw-scrollbar { height: 2px; background: rgba(217,164,65,.15); }
+  .sw-scrollbar span { background: var(--gold-soft); }
+  .sw-hint { color: rgba(244,239,230,.7); letter-spacing: .2em; }
+  body.past-hero .sw-stage, body.past-hero .sw-hint, body.past-hero .sw-scrollbar, body.past-hero #fx, body.past-hero #hc, body.past-hero #beanfull, body.past-hero #m5 { visibility: hidden; }
+
+  /* ---------- header ---------- */
+  .hd { position: fixed; top: 0; left: 0; right: 0; z-index: 300; height: 76px; display: flex; align-items: center; gap: 28px;
+        padding: 0 clamp(18px, 4vw, 56px); color: #F4EFE6; transition: color .6s, background .4s, box-shadow .4s; }
+  .hd.is-light { color: var(--ink); }
+  .hd.is-solid { background: rgba(11,9,8,.86); backdrop-filter: blur(10px); color: #F4EFE6; box-shadow: 0 1px 0 rgba(217,164,65,.18); }
+  .hd__logo { display: block; width: 128px; color: inherit; }
+  .hd__logo svg { width: 100%; height: auto; display: block; }
+  .hd__nav { display: flex; gap: 30px; margin-left: auto; font-size: .95rem; font-weight: 500; }
+  .hd__nav a { text-decoration: none; opacity: .85; transition: opacity .2s; }
+  .hd__nav a:hover { opacity: 1; }
+  .hd__cta { text-decoration: none; font-size: .9rem; font-weight: 600; padding: 10px 20px; border-radius: 999px;
+             border: 1px solid var(--gold-soft); transition: background .25s, color .25s; white-space: nowrap; }
+  .hd__cta:hover { background: var(--gold-soft); color: #0B0908; }
+
+  /* ---------- hero overlays (all tied to the 16:9 film frame) ---------- */
+  #fx { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+  #frame { position: absolute; }
+  #rot { position: absolute; inset: 0; opacity: 0; }
+  #rot.is-live { opacity: 1; }
+  #rot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease-in-out; }
+  #rot img.is-on { opacity: 1; }
+  #rot img.r1 { --m: -15%; opacity: 1;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 var(--m), transparent calc(var(--m) + 15%));
+            mask-image: linear-gradient(90deg, #000 0%, #000 var(--m), transparent calc(var(--m) + 15%)); }
+  #rot.is-turning .r1 { -webkit-mask-image: none; mask-image: none; }
+  #rot img.r1.is-off { opacity: 0; }
+  #rot.is-turning { animation: breathe 14s ease-in-out infinite alternate; transform-origin: 62% 55%; }
+  @keyframes breathe { from { transform: scale(1); } to { transform: scale(1.035); } }
+
+  .info { position: absolute; left: calc(var(--t-info-left) * 1%); width: calc(var(--t-info-w) * 1%); top: calc(var(--t-info-top) * 1%); height: calc(var(--t-info-h) * 1%); display: grid; grid-template-rows: repeat(4, 1fr);
+          border-top: 1px solid rgba(217,164,65,.55); opacity: 0; }
+  .info div { display: flex; align-items: center; padding-left: 4.5%; font-size: clamp(12px, calc(var(--t-info) * 1vw / 19.2), calc(var(--t-info) * 1.6px)); font-weight: 700; color: #F4EFE6;
+              border-bottom: 1px solid rgba(217,164,65,.45); transform: translateX(-14px); opacity: 0; transition: opacity .6s, transform .7s; }
+  .info div.top { color: var(--gold); font-weight: 700;
+                  background: repeating-linear-gradient(135deg, rgba(0,0,0,.6) 0 3px, rgba(40,30,18,.4) 3px 6px); }
+  .info.is-in div { opacity: 1; transform: none; }
+  .info.is-in div:nth-child(2) { transition-delay: .1s; } .info.is-in div:nth-child(3) { transition-delay: .2s; } .info.is-in div:nth-child(4) { transition-delay: .3s; }
+  /* scene 1 starts on artboard 1, then zooms into the first film frame */
+  #dim { position: absolute; inset: 0; background: #000; opacity: 0; }
+  .ab { position: absolute; inset: 0; transform-origin: 50% 3.2%; will-change: transform, opacity; }
+  .ab img { width: 100%; height: 100%; object-fit: cover; }
+  /* scene 2: the bean cut from the very same still, so it sits exactly on top (lines pass behind it) */
+  #beanfull { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; z-index: 25; opacity: 0; pointer-events: none; }
+  @media (max-aspect-ratio: 1/1) { #beanfull { object-position: 60% 50%; } }
+
+  #hc { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+  .c1 { position: absolute; left: 0; right: 0; top: calc(var(--t-c1-top) * 1%); translate: 0 -50%; text-align: center; font-size: clamp(28px, calc(var(--t-c1) * 1vw / 19.2), calc(var(--t-c1) * 1.6px));
+        font-weight: 600; letter-spacing: -.01em; line-height: 1.2; will-change: transform, opacity, filter; }
+  .gold { color: var(--gold); }
+  .c2 { position: absolute; left: calc(var(--t-c2-left) * 1vw); top: calc(var(--t-c2-top) * 1%); translate: 0 -50%; opacity: 0; }
+  .c2 h2 { margin: 0; font-size: clamp(30px, calc(var(--t-c2-h) * 1vw / 19.2), calc(var(--t-c2-h) * 1.6px)); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+  .c2 p { margin: 1.67vw 0 0; font-size: clamp(14px, calc(var(--t-c2-p) * 1vw / 19.2), calc(var(--t-c2-p) * 1.6px)); font-weight: 300; line-height: 1.5; color: #D6CEC2; }
+
+  .c5 { position: absolute; left: calc(var(--t-c5-left) * 1vw); top: calc(var(--t-c5-top) * 1%); translate: 0 -50%; color: var(--ink); width: min(34vw, 560px); visibility: hidden; }
+  .c5 h2 { margin: 0; font-size: clamp(2rem, calc(var(--t-c5-h) * 1vw / 19.2), calc(var(--t-c5-h) * 1.6px)); line-height: 1.24; letter-spacing: -.03em; font-weight: 300; }
+  .c5 b { font-weight: 800; }
+  .ln { display: inline-block; opacity: 0; transform: translateY(16px); transition: opacity .9s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+  .ln.l3 { transform: none; transition: opacity .5s ease; }
+  .ln.l4 { transform: translateX(-26px); clip-path: inset(0 100% 0 0); transition: opacity .6s ease, transform 1.2s cubic-bezier(.22,.9,.25,1), clip-path 1.2s cubic-bezier(.22,.9,.25,1); }
+  .ln.is-on { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+  .c5 p { margin: 18px 0 0; font-size: clamp(.95rem, calc(var(--t-c5-p) * 1vw / 19.2), calc(var(--t-c5-p) * 1.6px)); line-height: 1.65; color: #5B4E42; }
+  .c5 .ctabox { margin-top: 30px; pointer-events: auto; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 1rem;
+         padding: 16px 30px; border-radius: 999px; background: var(--ink); color: #F4EFE6; transition: transform .2s, background .2s; }
+  .btn:hover { transform: translateY(-2px); background: #000; }
+  .btn::after { content: "→"; color: var(--gold); }
+  .fade { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s ease; }
+  .fade.is-on { opacity: 1; transform: none; }
+
+  /* ---------- sections below the hero ---------- */
+  .sec { position: relative; z-index: 80; }
+  .eyebrow { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .28em; color: var(--gold-soft); }
+  .h2 { margin: 12px 0 0; font-size: clamp(1.9rem, calc(var(--t-h2) * 1vw / 19.2), calc(var(--t-h2) * 1.6px)); font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
+  .wrap { width: min(1200px, calc(100% - 40px)); margin: 0 auto; }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s ease; }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  /* section 1 — menu (cream stage, white circles, drink spills out of the circle) */
+  #menu { background: #F8EFE1; color: #2B231C; padding: clamp(90px, 13vh, 140px) 0 clamp(90px, 12vh, 130px); text-align: center; }
+  #menu .eyebrow { display: none; }
+  #menu .h2 { margin-top: 0; color: #2B231C; font-weight: 400; }
+  .tabs { display: inline-flex; gap: 22px; margin-top: 26px; }
+  .tabs button { font: inherit; font-size: 1.05rem; font-weight: 500; color: #fff; background: #4A413B; border: 0; padding: 12px 44px; border-radius: 999px; cursor: pointer; transition: background .25s, color .25s; }
+  .tabs button:hover { background: #2F2925; }
+  .tabs button.is-on { background: var(--gold); color: #2B231C; }
+  #menu { overflow: hidden; }
+  .mstage { position: relative; width: min(1200px, calc(100% - 100px)); margin: 0 auto; padding: clamp(60px, 9vh, 96px) clamp(10px, 3vw, 36px) 0; }
+  .mnav { position: absolute; z-index: 2; top: var(--mnav-top, 50%); translate: 0 -50%; width: 18px; height: 38px; padding: 0; border: 0; background: none; color: #6E5E50; cursor: pointer; transition: opacity .25s, color .2s; }
+  .mnav:hover { color: #2B231C; }
+  .mnav svg { width: 100%; height: 100%; display: block; }
+  .mnav--prev { left: -30px; } .mnav--next { right: -30px; }
+  .grid { --per: 3; overflow: hidden; touch-action: pan-y; }
+  .grid[hidden] { display: none; }
+  .mtrack { display: flex; will-change: transform; animation: cardIn .6s ease both; }
+  .card { flex: 0 0 calc(100% / var(--per)); opacity: 0; transition: opacity .75s ease; }
+  .card.is-vis { opacity: 1; }
+  .card .card__img img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(16px); } }
+  .card__img { position: relative; width: 80%; margin: 0 auto; aspect-ratio: 304 / 380; }
+  .card__img::before { content: ""; position: absolute; left: 0; width: 99.4%; top: 6.3%; aspect-ratio: 1; border-radius: 50%; background: #fff; }
+  .card__img img { position: absolute; left: 0; top: 30%; width: 100%; height: 69%; object-fit: contain; object-position: 50% 100%;
+                   filter: drop-shadow(0 10px 12px rgba(60,40,20,.12)); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .card:hover .card__img img { transform: translateY(-8px); }
+  /* photos that already contain the white circle + cream background */
+  .card__img.is-full::before { display: none; }
+  .card__img.is-full img { top: 0; height: 100%; object-fit: fill; filter: none; }
+  .card:hover .card__img.is-full img { transform: translateY(-4px); }
+  .ph { display: none; }
+  .card__body { padding: 30px 12% 10px; text-align: center; }
+  .card__body strong { display: block; font-size: clamp(1.05rem, 1.4vw, 1.4rem); font-weight: 500; color: #2B231C; }
+  .card__body span { display: block; margin-top: 8px; font-size: .92rem; color: #7A6B5D; line-height: 1.55; }
+
+  /* mobile final scene: coffee & cake as separate layers */
+  #m5 { position: fixed; inset: 0; z-index: 22; pointer-events: none; opacity: 0; display: none; overflow: hidden; }
+  #m5 .m5__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .m5g { position: absolute; left: 0; top: 0; width: 900px; height: 620px; transform-origin: 0 0; }
+  .m5l { position: absolute; will-change: transform, opacity; }
+  .m5l img { position: absolute; left: 0; top: 0; max-width: none; transition: opacity 1.1s ease-in-out; }
+  .m5l img:not(.is-on) { opacity: 0; }
+  .m5cake { left: 0; top: 0; width: 600px; height: 450px; transform-origin: 0 0; }
+  .m5cake img.k1 { top: 18px; } .m5cake img.k2 { top: 9px; }
+  .m5cup { left: 0; top: 0; width: 470px; height: 370px; transform-origin: 0 0; }
+  .m5cake::before, .m5cup::before { content: ""; position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(70,50,30,.32), transparent); }
+  .m5cake::before { left: 8%; right: -2%; top: 62%; height: 46%; }
+  .m5cup::before { left: -4%; right: -4%; top: 74%; height: 36%; }
+  /* cake swap: the old one fades out where it stands, then the next slides in from the right (no vertical motion) */
+  .m5cake img { transform: translateX(160px); transition: opacity .6s ease, transform 0s .6s; }
+  .m5cake img.is-on { transform: none; transition: opacity .9s ease .55s, transform 1.1s cubic-bezier(.2,.75,.25,1) .55s; }
+  .m5cake img.is-out { transform: none; opacity: 0; transition: opacity .6s ease, transform 0s .6s; }
+
+  /* mobile header buttons + drawer */
+  .hd__icons { display: none; margin-left: auto; align-items: center; gap: 6px; }
+  .hd__icon { display: grid; place-items: center; width: 40px; height: 40px; border: 0; padding: 0; background: none; color: inherit; cursor: pointer; text-decoration: none; }
+  .hd__icon svg { width: 24px; height: 24px; }
+  .drawer { position: fixed; inset: 0; z-index: 500; display: flex; flex-direction: column; overflow: hidden auto; background: var(--gold); color: #1C1611;
+            padding: 16px 26px calc(40px + env(safe-area-inset-bottom)); visibility: hidden; opacity: 0; transform: translateY(-12px);
+            transition: opacity .35s ease, transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s .45s; }
+  .drawer.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity .35s ease, transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s; }
+  .drawer__top { position: relative; height: 46px; display: grid; place-items: center; }
+  .drawer__logo { width: 112px; color: #1C1611; } .drawer__logo svg { width: 100%; height: auto; display: block; }
+  .drawer__close { position: absolute; right: -6px; top: 50%; translate: 0 -50%; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #F8EFE1; color: #1C1611; display: grid; place-items: center; cursor: pointer; }
+  .drawer__close svg { width: 16px; height: 16px; }
+  .drawer__nav { margin-top: 26px; display: flex; flex-direction: column; }
+  .drawer__nav > a, .drawer__nav > button { display: flex; align-items: center; gap: 10px; padding: 13px 0; font: inherit; font-size: 1.32rem; font-weight: 800; letter-spacing: -.01em; color: inherit; text-decoration: none; background: none; border: 0; cursor: pointer; text-align: left; }
+  .drawer__nav > button::after { content: ""; border: 7px solid transparent; border-top: 9px solid currentColor; border-bottom: 0; margin-top: 2px; transition: transform .3s; }
+  .drawer__nav > button[aria-expanded="true"]::after { transform: rotate(180deg); }
+  .drawer__sub { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+  .drawer__sub > div { overflow: hidden; display: flex; flex-direction: column; }
+  .drawer__sub.is-open { grid-template-rows: 1fr; }
+  .drawer__sub a { padding: 7px 0 7px 16px; font-size: 1.02rem; font-weight: 600; text-decoration: none; color: rgba(28,22,17,.78); }
+  .drawer__sub a:last-child { margin-bottom: 8px; }
+  .drawer__pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 5px 18px 5px 5px; border-radius: 999px; background: #1C1611; color: #F8EFE1; text-decoration: none; font-weight: 700; font-size: .95rem; }
+  .drawer__pill i { width: 32px; height: 32px; border-radius: 50%; background: #F8EFE1; color: #1C1611; display: grid; place-items: center; font-style: normal; }
+  .drawer__pill i svg { width: 14px; height: 14px; }
+  .drawer__meta { margin: 26px 0 0; font-size: .82rem; font-weight: 700; }
+  .drawer__chips { display: flex; gap: 8px; margin-top: 10px; }
+  .drawer__chips a { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding: 0 14px; border-radius: 999px; background: #F8EFE1; color: #1C1611; text-decoration: none; font-size: .85rem; font-weight: 700; }
+  .drawer__chips a svg { width: 18px; height: 18px; }
+  .drawer__beans { position: absolute; left: 0; right: 0; bottom: 0; height: 160px; pointer-events: none; }
+  .drawer__beans img { position: absolute; width: 74px; opacity: .9; filter: drop-shadow(0 8px 10px rgba(60,30,0,.35)); }
+  body.drawer-open { overflow: hidden; }
+
+  /* section 2 — roasting + beans */
+  #roast { position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #000; }
+  #roast video, #roast .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #roast::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.1) 100%); }
+  .roast__copy { position: absolute; z-index: 2; left: clamp(20px, 8vw, 140px); right: 20px; top: 50%; translate: 0 -50%; }
+  .roast__copy h2 { margin: 16px 0 0; font-size: clamp(2.4rem, calc(var(--t-roast) * 1vw / 19.2), calc(var(--t-roast) * 1.6px)); line-height: 1.12; letter-spacing: -.04em; font-weight: 800; }
+  .roast__copy h2 em { font-style: normal; color: var(--gold); }
+  .roast__more { display: inline-flex; align-items: center; gap: 10px; margin-top: clamp(26px, 3.4vh, 40px); padding: 14px 30px; border-radius: 999px; border: 1px solid rgba(244,239,230,.55);
+    color: #F4EFE6; text-decoration: none; font-weight: 600; font-size: 1rem; transition: background .25s, color .25s, border-color .25s; }
+  .roast__more::after { content: "→"; color: var(--gold); transition: transform .25s, color .25s; }
+  .roast__more:hover { background: var(--gold); border-color: var(--gold); color: #1C1611; }
+  .roast__more:hover::after { color: #1C1611; transform: translateX(3px); }
+
+  .pick { position: relative; overflow: hidden; color: #F4EFE6; padding: clamp(80px, 12vh, 120px) 0;
+          background: radial-gradient(70% 90% at 80% 50%, rgba(227,155,50,.32), transparent 70%), linear-gradient(120deg, #1A120B 0%, #3A2410 55%, #6B4317 100%); }
+  .pick::before { content: ""; position: absolute; inset: 0; background: url("assets/img/s2.webp") center/cover; opacity: .18; mix-blend-mode: screen; }
+  .pick__in { position: relative; display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 40px; }
+  .pick__big { font-size: clamp(3rem, calc(var(--t-pick) * 1vw / 19.2), calc(var(--t-pick) * 1.6px)); font-weight: 800; line-height: .95; letter-spacing: -.03em; margin: 0; }
+  .pick__big span { display: block; color: #F4EFE6; letter-spacing: .01em; filter: url(#gv-outline); font-family: "Poppins EN Medium", "Poppins EN", sans-serif; }
+  @supports not (filter: url(#gv-outline)) { .pick__big span { color: transparent; -webkit-text-stroke: 1px #F4EFE6; } }
+  .pick p { margin: 26px 0 0; font-size: clamp(1.05rem, 1.35vw, 1.3rem); line-height: 1.7; color: #EADFCC; }
+  .pick .line { display: inline-block; margin-top: 30px; padding: 13px 28px; border: 1.5px solid #F4EFE6; border-radius: 6px; text-decoration: none; font-weight: 600; transition: background .25s, color .25s; }
+  .pick .line:hover { background: #F4EFE6; color: #1A120B; }
+  .pick__bags { transform: translateX(18%); opacity: 0; transition: transform 1.4s cubic-bezier(.2,.7,.2,1), opacity 1.2s; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }
+  .pick.is-in .pick__bags { transform: none; opacity: 1; }
+  .pick__text { transform: translateX(-8%); opacity: 0; transition: transform 1.2s cubic-bezier(.2,.7,.2,1), opacity 1.2s; }
+  .pick.is-in .pick__text { transform: none; opacity: 1; }
+
+  /* section 3 — stores */
+  #stores { background: #EAE3D8; color: var(--ink); padding: clamp(90px, 13vh, 140px) 0 clamp(90px, 12vh, 130px); text-align: center; overflow: hidden; }
+  #stores .h2 { color: #2B231C; }
+  .sub { margin: 14px 0 0; color: #6E6256; }
+  .bar { width: 60px; height: 1px; background: #2B231C; margin: 28px auto; }
+  .dbtn { display: inline-block; text-decoration: none; padding: 16px 44px; border-radius: 14px; background: #3A322C; color: #fff; font-weight: 600; box-shadow: 0 12px 26px rgba(0,0,0,.18); transition: background .2s; }
+  .dbtn:hover { background: #1C1611; }
+  .marquee { margin-top: 106px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .track { display: flex; gap: 22px; width: max-content; animation: flow 42s linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  @keyframes flow { to { transform: translateX(calc(-50% - 11px)); } }
+  .store { position: relative; width: 340px; height: 270px; margin: 0; border-radius: 6px; overflow: hidden; flex: none; }
+  .store img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .store:hover img { transform: scale(1.05); }
+  .store figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 12px; background: rgba(45,38,32,.84); color: #fff; font-weight: 600; font-size: 1rem; }
+  .store figcaption { font-size: calc(1.17rem - 2px); }
+  .store figcaption small, #stores .sub, #stores .bar { display: none; }
+  .stores__gap { height: 32px; }
+
+  /* section 4 — franchise */
+  #franchise { position: relative; min-height: 640px; height: 88vh; color: #fff; display: grid; place-items: center; text-align: center; overflow: hidden; }
+  #franchise > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #franchise::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.56); }
+  .fr__in { position: relative; z-index: 2; padding: 0 20px; }
+  .fr__in h2 { margin: 0; font-size: clamp(2rem, calc(var(--t-fr) * 1vw / 19.2), calc(var(--t-fr) * 1.6px)); font-weight: 700; letter-spacing: -.03em; }
+  .fr__in p { margin: 16px 0 0; color: #E4DED6; font-size: 1.05rem; line-height: 1.6; }
+  .fr__in .bar { background: rgba(255,255,255,.7); }
+  .fbtn { display: inline-block; text-decoration: none; padding: 16px 52px; border-radius: 12px; background: #F5962F; color: #fff; font-weight: 600; transition: background .2s, color .2s; }
+  .fbtn:hover { background: #E07F17; color: #fff; }
+  .quick { position: fixed; z-index: 250; right: clamp(12px, 1.6vw, 28px); top: 50%; translate: 0 -50%; display: grid; gap: 8px;
+    opacity: 0; visibility: hidden; transform: translateX(18px); transition: opacity .45s ease, transform .45s ease, visibility 0s .45s; }
+  body.past-hero .quick { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease, transform .45s ease; }
+  .quick a { width: 92px; padding: 12px 6px; border-radius: 12px; background: rgba(40,34,30,.88); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    box-shadow: 0 8px 22px rgba(0,0,0,.22); text-decoration: none; text-align: center; font-size: .74rem; line-height: 1.45; color: #fff; transition: background .2s, color .2s; }
+  .quick a:hover { background: var(--gold); color: #1C1611; }
+  .quick svg { display: block; width: 28px; height: 28px; margin: 0 auto 6px; padding: 6px; border-radius: 50%; background: #fff; color: #1C1611; }
+  .quick b { display: block; font-size: .8rem; white-space: nowrap; }
+  .skip { position: fixed; z-index: 260; right: clamp(14px, 1.8vw, 32px); bottom: calc(clamp(14px, 2.4vh, 28px) + env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 13px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; background: rgba(28,22,17,.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    color: #fff; font: inherit; font-size: .74rem; font-weight: 500; letter-spacing: .02em; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s, background .2s; }
+  .skip.is-on { opacity: 1; visibility: visible; transition: opacity .3s, background .2s; }
+  .skip:hover { background: rgba(28,22,17,.88); }
+  .skip svg { width: 11px; height: 11px; }
+
+  /* footer */
+  .ft { position: relative; z-index: 80; background: #080605; color: #A39886; padding: 54px 0 46px; font-size: .9rem; line-height: 1.8; }
+  .ft__in { display: flex; flex-wrap: wrap; gap: 24px 60px; align-items: flex-start; justify-content: space-between; }
+  .ft__logo { width: 140px; color: #F4EFE6; }
+  .ft__logo svg { width: 100%; height: auto; display: block; }
+  .ft strong { color: #F4EFE6; font-weight: 600; }
+  .ft__copy { width: 100%; margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(217,164,65,.15); font-size: .8rem; color: #6E6256; }
+
+  @media (max-width: 860px) {
+    .hd { height: 62px; } .hd__nav { display: none; } .hd__logo { width: 104px; } .hd__cta { display: none; } .hd__icons { display: flex; }
+    .c2 { left: 22px; right: 22px; top: auto; bottom: 12vh; translate: none; }
+    .c5 { left: 22px; right: 22px; width: auto; top: 84px; translate: none; }
+    .c5 .ctabox { position: static; margin-top: 22px; }
+    .c5 p:empty { display: none; }
+    html body #c5 #c5cta .btn { top: 0 !important; }   /* keep the button right under the copy on every phone */
+    #m5 { display: block; }
+    .mstage { width: calc(100% - 64px); padding-left: 0; padding-right: 0; }
+    .mnav { width: 13px; height: 28px; } .mnav--prev { left: -24px; } .mnav--next { right: -24px; }
+    .tabs { gap: 12px; } .tabs button { padding: 10px 26px; font-size: .95rem; }
+    .grid { --per: 1; }
+    .card__img { width: 84%; } .card__body { padding: 22px 6% 6px; } .card__body strong { font-size: 1.25rem; } .card__body span { font-size: .9rem; }
+    .pick__in { grid-template-columns: 1fr; } .store { width: 260px; height: 210px; }
+    .quick { top: auto; right: 0; bottom: 0; left: 0; translate: none; grid-template-columns: repeat(2, 1fr); gap: 0; transform: translateY(100%);
+      background: rgba(28,22,17,.95); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -6px 20px rgba(0,0,0,.25); }
+    .quick a { width: auto; padding: 9px 2px 8px; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; font-size: .68rem; line-height: 1.3; }
+    .quick a + a { border-left: 1px solid rgba(255,255,255,.08); }
+    .quick svg { width: 24px; height: 24px; padding: 5px; margin-bottom: 4px; }
+    .quick b { font-size: .7rem; }
+    .quick .quick__top { display: none; }
+    .ft { padding-bottom: calc(46px + 72px + env(safe-area-inset-bottom)); }
+    #franchise { height: auto; padding: 110px 0 70px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  }
+  @media (min-width: 861px), (min-aspect-ratio: 1/1) { #m5 { display: none !important; } }
+  @media (prefers-reduced-motion: reduce) {
+    .ln, .fade, .reveal, .pick__bags, .pick__text { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none; }
+    .track { animation: none; }
+  }
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <a class="hd__logo" href="#top" aria-label="GRAVITY COFFEE ROASTERS"><svg viewBox="84 67 310 68" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="GRAVITY COFFEE ROASTERS">
+<defs>
+<g>
+<g id="glyph-0-0">
+<path d="M 21.53 -38.67 C 10.76 -38.67 2.03 -30.59 2.03 -19.17 C 2.03 -7.68 10.76 0.32 21.53 0.32 C 31.79 0.32 39.26 -7.18 40.42 -16.03 L 40.42 -20.92 L 19.39 -20.92 L 19.39 -15.92 L 33.71 -15.92 C 32.78 -9.5 28.45 -5.32 21.53 -5.32 C 13.95 -5.32 8.45 -10.76 8.45 -19.17 C 8.45 -27.57 13.95 -32.95 21.53 -32.95 C 26.09 -32.95 29.71 -31.03 31.75 -27.18 L 39.26 -27.18 C 36.35 -34.65 29.5 -38.67 21.53 -38.67 Z M 21.53 -38.67 "/>
+</g>
+<g id="glyph-0-1">
+<path d="M 24.39 -26.75 C 24.39 -22.95 22.18 -20.26 17.29 -20.26 L 10.37 -20.26 L 10.37 -33.06 L 17.29 -33.06 C 22.18 -33.06 24.39 -30.59 24.39 -26.75 Z M 4.12 -38.17 L 4.12 0 L 10.37 0 L 10.37 -15.26 L 15.15 -15.26 L 23.95 0 L 31.42 0 L 21.96 -15.81 C 28.39 -17.40 30.81 -22.25 30.81 -26.75 C 30.81 -32.95 26.35 -38.17 17.29 -38.17 Z M 4.12 -38.17 "/>
+</g>
+<g id="glyph-0-2">
+<path d="M 29.87 0 L 36.46 0 L 22.79 -38.21 L 15.54 -38.21 L 1.87 0 L 8.40 0 L 11.15 -7.79 L 27.12 -7.79 Z M 25.37 -12.90 L 12.90 -12.90 L 19.17 -30.64 Z M 25.37 -12.90 "/>
+</g>
+<g id="glyph-0-3">
+<path d="M 19.06 -6.42 L 7.75 -38.17 L 1.04 -38.17 L 15.43 0 L 22.68 0 L 37.01 -38.17 L 30.42 -38.17 Z M 19.06 -6.42 "/>
+</g>
+<g id="glyph-0-4">
+<path d="M 4.12 0 L 10.37 0 L 10.37 -38.17 L 4.12 -38.17 Z M 4.12 0 "/>
+</g>
+<g id="glyph-0-5">
+<path d="M 2.14 -33.06 L 12.35 -33.06 L 12.35 0 L 18.62 0 L 18.62 -33.06 L 28.78 -33.06 L 28.78 -38.17 L 2.14 -38.17 Z M 2.14 -33.06 "/>
+</g>
+<g id="glyph-0-6">
+<path d="M 13.51 -13.84 L 13.51 0 L 19.76 0 L 19.76 -13.84 L 32.40 -38.17 L 25.48 -38.17 L 16.64 -19.43 L 7.79 -38.17 L 0.82 -38.17 Z M 13.51 -13.84 "/>
+</g>
+<g id="glyph-1-0">
+<path d="M 0.59 -5.98 C 0.59 -2.40 3.21 0.10 6.65 0.10 C 9.31 0.10 11.46 -1.29 12.26 -3.76 L 9.51 -3.76 C 8.95 -2.59 7.92 -2.03 6.64 -2.03 C 4.54 -2.03 3.06 -3.57 3.06 -5.98 C 3.06 -8.42 4.54 -9.93 6.64 -9.93 C 7.92 -9.93 8.95 -9.37 9.51 -8.23 L 12.26 -8.23 C 11.46 -10.67 9.31 -12.09 6.65 -12.09 C 3.21 -12.09 0.59 -9.56 0.59 -5.98 Z M 0.59 -5.98 "/>
+</g>
+<g id="glyph-1-1">
+<path d="M 12.82 -6 C 12.82 -9.57 10.12 -12.10 6.71 -12.10 C 3.35 -12.10 0.59 -9.57 0.59 -6 C 0.59 -2.40 3.35 0.12 6.71 0.12 C 10.10 0.12 12.82 -2.40 12.82 -6 Z M 3.06 -6 C 3.06 -8.43 4.54 -9.95 6.71 -9.95 C 8.87 -9.95 10.37 -8.43 10.37 -6 C 10.37 -3.57 8.87 -2.01 6.71 -2.01 C 4.54 -2.01 3.06 -3.57 3.06 -6 Z M 3.06 -6 "/>
+</g>
+<g id="glyph-1-2">
+<path d="M 1.18 0 L 3.57 0 L 3.57 -5.04 L 7.39 -5.04 L 7.39 -6.95 L 3.57 -6.95 L 3.57 -10.01 L 8.56 -10.01 L 8.56 -11.93 L 1.18 -11.93 Z M 1.18 0 "/>
+</g>
+<g id="glyph-1-3">
+<path d="M 8.10 -11.95 L 1.18 -11.95 L 1.18 0 L 8.10 0 L 8.10 -1.95 L 3.57 -1.95 L 3.57 -5.10 L 7.59 -5.10 L 7.59 -7.01 L 3.57 -7.01 L 3.57 -10.01 L 8.10 -10.01 Z M 8.10 -11.95 "/>
+</g>
+<g id="glyph-1-4">
+</g>
+<g id="glyph-1-5">
+<path d="M 7.51 -8.23 C 7.51 -7.15 6.90 -6.45 5.57 -6.45 L 3.57 -6.45 L 3.57 -9.95 L 5.57 -9.95 C 6.90 -9.95 7.51 -9.29 7.51 -8.23 Z M 1.18 -11.93 L 1.18 0 L 3.57 0 L 3.57 -4.65 L 4.70 -4.65 L 7.34 0 L 10.10 0 L 7.25 -4.84 C 9.17 -5.35 9.96 -6.82 9.96 -8.28 C 9.96 -10.28 8.53 -11.93 5.65 -11.93 Z M 1.18 -11.93 "/>
+</g>
+<g id="glyph-1-6">
+<path d="M 9.29 0 L 11.82 0 L 7.53 -11.95 L 4.73 -11.95 L 0.43 0 L 2.95 0 L 3.75 -2.28 L 8.5 -2.28 Z M 7.85 -4.18 L 4.39 -4.18 L 6.12 -9.18 Z M 7.85 -4.18 "/>
+</g>
+<g id="glyph-1-7">
+<path d="M 9.53 -3.45 C 9.53 -7.67 3.40 -6.32 3.40 -8.71 C 3.40 -9.70 4.10 -10.15 5.04 -10.12 C 6.07 -10.10 6.70 -9.5 6.76 -8.70 L 9.39 -8.70 C 9.23 -10.85 7.56 -12.10 5.10 -12.10 C 2.65 -12.10 0.90 -10.81 0.90 -8.65 C 0.89 -4.32 7.04 -5.89 7.04 -3.29 C 7.04 -2.45 6.37 -1.84 5.25 -1.84 C 4.14 -1.84 3.5 -2.48 3.43 -3.43 L 0.87 -3.43 C 0.90 -1.18 2.82 0.12 5.29 0.12 C 8.03 0.12 9.53 -1.57 9.53 -3.45 Z M 9.53 -3.45 "/>
+</g>
+<g id="glyph-1-8">
+<path d="M 0.54 -10.01 L 3.73 -10.01 L 3.73 0 L 6.12 0 L 6.12 -10.01 L 9.31 -10.01 L 9.31 -11.93 L 0.54 -11.93 Z M 0.54 -10.01 "/>
+</g>
+</g>
+</defs>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#glyph-0-0" x="84.43" y="107.13"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#glyph-0-1" x="142.26" y="107.13"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#glyph-0-2" x="186.86" y="107.13"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#glyph-0-3" x="232.83" y="107.13"/>
+<use xlink:href="#glyph-0-4" x="286.32" y="107.13"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#glyph-0-5" x="316.20" y="107.13"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#glyph-0-6" x="359.26" y="107.13"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#glyph-1-0" x="142.74" y="133.32"/>
+<use xlink:href="#glyph-1-1" x="158.62" y="133.32"/>
+<use xlink:href="#glyph-1-2" x="174.79" y="133.32"/>
+<use xlink:href="#glyph-1-2" x="186.60" y="133.32"/>
+<use xlink:href="#glyph-1-3" x="198.41" y="133.32"/>
+<use xlink:href="#glyph-1-3" x="210.26" y="133.32"/>
+<use xlink:href="#glyph-1-4" x="222.10" y="133.32"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#glyph-1-5" x="228.92" y="133.32"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#glyph-1-1" x="242.28" y="133.32"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#glyph-1-6" x="257.77" y="133.32"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#glyph-1-7" x="272.42" y="133.32"/>
+<use xlink:href="#glyph-1-8" x="285.59" y="133.32"/>
+<use xlink:href="#glyph-1-3" x="298.20" y="133.32"/>
+<use xlink:href="#glyph-1-5" x="310.05" y="133.32"/>
+<use xlink:href="#glyph-1-7" x="323.76" y="133.32"/>
+</g>
+</svg></a>
+  <nav class="hd__nav" aria-label="주요 메뉴">
+    <a href="#menu">메뉴</a><a href="#roast">로스팅</a><a href="#stores">가맹점</a><a href="#franchise">창업문의</a>
+  </nav>
+  <a class="hd__cta" href="#stores">가까운 가맹점 찾기</a>
+  <div class="hd__icons">
+    <a class="hd__icon" href="#stores" aria-label="가맹점 찾기"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg></a>
+    <button class="hd__icon" id="burger" type="button" aria-label="메뉴 열기" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="전체 메뉴" aria-hidden="true">
+  <div class="drawer__top">
+    <a class="drawer__logo" href="#top" aria-label="GRAVITY COFFEE ROASTERS"><svg viewBox="84 67 310 68" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g fill="currentColor"><use xlink:href="#glyph-0-0" x="84.43" y="107.13"/><use xlink:href="#glyph-0-1" x="142.26" y="107.13"/><use xlink:href="#glyph-0-2" x="186.86" y="107.13"/><use xlink:href="#glyph-0-3" x="232.83" y="107.13"/><use xlink:href="#glyph-0-4" x="286.32" y="107.13"/><use xlink:href="#glyph-0-5" x="316.20" y="107.13"/><use xlink:href="#glyph-0-6" x="359.26" y="107.13"/></g></svg></a>
+    <button class="drawer__close" id="drawerClose" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+  </div>
+  <nav class="drawer__nav" aria-label="전체 메뉴">
+    <button type="button" aria-expanded="false" data-sub="dsub-menu">메뉴</button>
+    <div class="drawer__sub" id="dsub-menu"><div><a href="#menu" data-tab="coffee">커피&amp;음료</a><a href="#menu" data-tab="dessert">디저트</a></div></div>
+    <a href="#roast">로스팅</a>
+    <a href="#beans">원두 구매</a>
+    <a href="#stores">가맹점</a>
+    <a href="#franchise">창업문의</a>
+  </nav>
+  <a class="drawer__pill" href="#franchise"><i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 2l5 5-5 5"/></svg></i>창업 문의하기</a>
+  <p class="drawer__meta">가까운 그래비티를 찾아보세요</p>
+  <div class="drawer__chips">
+    <a href="https://map.naver.com/p/search/%EA%B7%B8%EB%9E%98%EB%B9%84%ED%8B%B0%20%EC%BB%A4%ED%94%BC" target="_blank" rel="noopener" aria-label="네이버 지도에서 매장 찾기"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg></a>
+    <a href="#stores">가맹점</a>
+    <a href="#beans">원두</a>
+  </div>
+  <div class="drawer__beans" aria-hidden="true">
+    <img src="assets/img/bean_overlay.webp" alt="" style="left:-18px;bottom:-14px;transform:rotate(-24deg)">
+    <img src="assets/img/bean_overlay.webp" alt="" style="left:34%;bottom:26px;width:58px;transform:rotate(38deg)">
+    <img src="assets/img/bean_overlay.webp" alt="" style="right:-10px;bottom:4px;width:88px;transform:rotate(-62deg)">
+  </div>
+</div>
+
+
+<div id="top"></div>
+<div id="world"></div>
+
+<div id="fx" aria-hidden="true">
+  <div id="dim"></div>
+  <div id="frame">
+    <div class="ab" id="ab"><img src="assets/img/s0.webp" alt=""></div>
+    <div id="rot">
+      <img class="r1" src="assets/img/r1.webp" alt="">
+      <img class="r2" src="assets/img/r2.webp" alt="">
+      <img class="r3" src="assets/img/r3.webp" alt="">
+    </div>
+    <div class="info" id="info"><div class="top">스페셜</div><div>프리미엄</div><div>아라비카</div><div>로부스타</div></div>
+  </div>
+</div>
+<img id="beanfull" src="assets/img/bean_full.webp" alt="" aria-hidden="true">
+<div id="m5" aria-hidden="true">
+  <img class="m5__bg" src="assets/img/m5_bg.webp" alt="">
+  <div class="m5g" id="m5g">
+    <div class="m5l m5cake" id="m5cake"><img class="k1 is-on" src="assets/img/m5_cake1.webp" width="599" height="427" alt=""><img class="k2" src="assets/img/m5_cake2.webp" width="598" height="436" alt=""><img class="k3" src="assets/img/m5_cake3.webp" width="598" height="445" alt=""></div>
+    <div class="m5l m5cup" id="m5cup"><img class="is-on" src="assets/img/m5_cup1.webp" width="468" height="360" alt=""><img src="assets/img/m5_cup2.webp" width="469" height="363" alt=""><img src="assets/img/m5_cup3.webp" width="469" height="367" alt=""></div>
+  </div>
+</div>
+
+<div id="hc">
+  <div class="c1" id="c1"><span class="gold">최고의 커피</span>를 찾았다</div>
+  <div class="c2" id="c2">
+    <h2>최고등급의<br><span class="gold">스페셜티</span></h2>
+    <p>최고의 장비와 실력으로 직접 로스팅하여<br>고객분들께 제공합니다.</p>
+  </div>
+  <div class="c5" id="c5">
+    <h2><span class="ln l1">끌리는 것에는</span><br><span class="ln l2">이유가 있다.</span><br>
+        <b><span class="ln l3">커피와</span> <span class="ln l4">디저트처럼.</span></b></h2>
+    <p class="fade" id="c5sub">전문 파티쉐가 만드는 다양한 케이크와 디저트로<br>더 풍성한 커피 경험을 하실 수 있습니다.</p>
+    <div class="ctabox fade" id="c5cta"><a class="btn" href="#stores">가까운 가맹점 찾기</a></div>
+  </div>
+</div>
+
+<!-- SECTION 1 · MENU -->
+<section class="sec" id="menu">
+  <div class="wrap">
+    <span class="eyebrow reveal"></span>
+    <h2 class="h2 reveal">PREMIUM COFFEE &amp; DESSERT</h2>
+    <div class="tabs reveal" role="tablist">
+      <button class="is-on" role="tab" aria-selected="true" data-tab="coffee">커피&amp;음료</button>
+      <button role="tab" aria-selected="false" data-tab="dessert">디저트</button>
+    </div>
+    <div class="mstage">
+    <button class="mnav mnav--prev" type="button" aria-label="이전 메뉴"><svg viewBox="0 0 36 76" fill="none" stroke="currentColor" stroke-width="2"><path d="M35 1 1 38l34 37"/></svg></button>
+    <button class="mnav mnav--next" type="button" aria-label="다음 메뉴"><svg viewBox="0 0 36 76" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l34 37L1 75"/></svg></button>
+    <div class="grid" id="tab-coffee" role="tabpanel">
+      <article class="card"><div class="card__img is-full"><img src="assets/img/c01.png" alt="아인슈페너" loading="lazy"></div><div class="card__body"><strong>아인 슈페너</strong><span>진한 커피 위에 달콤하고 부드러운 크림을 듬뿍 올렸어요</span></div></article>
+      <article class="card"><div class="card__img is-full"><img src="assets/img/c02.png" alt="연유크림라떼" loading="lazy"></div><div class="card__body"><strong>연유크림라떼</strong><span>달콤한 연유와 고소한 우유, 부드러운 크림의 조화</span></div></article>
+      <article class="card"><div class="card__img is-full"><img src="assets/img/c03.png" alt="민트초코 라떼" loading="lazy"></div><div class="card__body"><strong>민트초코 라떼</strong><span>상쾌한 민트와 진한 초콜릿이 어우러진 시원한 한 잔</span></div></article>
+      <article class="card"><div class="card__img is-full"><img src="assets/img/c04.png" alt="콜드브루" loading="lazy"></div><div class="card__body"><strong>콜드브루</strong><span>차가운 물로 오랜 시간 천천히 내려 깔끔하고 부드러운 맛</span></div></article>
+      <article class="card"><div class="card__img is-full"><img src="assets/img/c05.png" alt="딸기라떼" loading="lazy"></div><div class="card__body"><strong>딸기라떼</strong><span>직접 만든 수제 딸기청에 우유를 더한 수제 딸기라떼</span></div></article>
+      <article class="card"><div class="card__img is-full"><img src="assets/img/c06.png" alt="히말라야 슈페너" loading="lazy"></div><div class="card__body"><strong>히말라야 슈페너</strong><span>더치커피 베이스에 달콤한 크림이 더해진 시그니처 음료</span></div></article>
+    </div>
+    <div class="grid" id="tab-dessert" role="tabpanel" hidden>
+      <article class="card"><div class="card__img"><img src="assets/img/d_carrot.webp" alt="당근 케이크" loading="lazy"></div><div class="card__body"><strong>당근 케이크</strong><span>촉촉한 당근 시트와 크림치즈 프로스팅</span></div></article>
+      <article class="card"><div class="card__img"><img src="assets/img/d_straw.webp" alt="딸기 생크림 케이크" loading="lazy"></div><div class="card__body"><strong>딸기 생크림 케이크</strong><span>생딸기를 듬뿍 올린 가벼운 생크림</span></div></article>
+      <article class="card"><div class="card__img"><img src="assets/img/d_choc.webp" alt="초콜릿 케이크" loading="lazy"></div><div class="card__body"><strong>초콜릿 케이크</strong><span>진한 초콜릿 크림을 겹겹이 쌓은 케이크</span></div></article>
+      <article class="card"><div class="card__img"><img src="assets/img/d_roll.webp" alt="생크림 롤" loading="lazy"></div><div class="card__body"><strong>생크림 롤</strong><span>폭신한 시트에 우유 생크림을 가득 말아낸 롤케이크</span></div></article>
+      <article class="card"><div class="card__img"><img src="assets/img/d_chee.webp" alt="바스크 치즈케이크" loading="lazy"></div><div class="card__body"><strong>바스크 치즈케이크</strong><span>겉은 진하게 그을리고 속은 꾸덕하고 촉촉한 치즈케이크</span></div></article>
+      <article class="card"><div class="card__img"><img src="assets/img/d_ti.webp" alt="티라미수" loading="lazy"></div><div class="card__body"><strong>티라미수</strong><span>에스프레소를 머금은 시트와 마스카포네 크림의 조화</span></div></article>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2 · ROASTING + BEANS -->
+<section class="sec" id="roast">
+  <img class="poster" src="assets/img/roast.webp" alt="">
+  <video src="assets/vid/roast.mp4" muted loop playsinline autoplay preload="metadata" poster="assets/img/roast.webp"></video>
+  <div class="roast__copy reveal">
+    <span class="eyebrow">ROASTERY</span>
+    <h2>최고의 장비와 실력으로<br><em>직접 로스팅</em>합니다.</h2>
+    <a class="roast__more" href="roasting.html">자세히 보기</a>
+  </div>
+</section>
+<section class="sec pick" id="beans">
+  <div class="wrap pick__in">
+    <div class="pick__text">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="gv-outline" x="-5%" y="-5%" width="110%" height="110%"><feMorphology in="SourceGraphic" operator="erode" radius="1" result="in"/><feComposite in="SourceGraphic" in2="in" operator="out"/></filter></svg>
+      <h2 class="pick__big">TAKE<span>GRAVITY</span>HOME</h2>
+      <p>매장에서 원두를 판매합니다.<br>집에서도 그래비티의 커피를 즐기세요.</p>
+      <a class="line" href="#stores">원두 판매 매장 보기</a>
+    </div>
+    <img class="pick__bags" src="assets/img/bags.webp" alt="그래비티 원두 패키지" loading="lazy">
+  </div>
+</section>
+
+<!-- SECTION 3 · STORES -->
+<section class="sec" id="stores">
+  <div class="wrap">
+    <h2 class="h2 reveal">그래비티 가맹점</h2>
+    <div class="stores__gap"></div>
+    <a class="dbtn" href="https://map.naver.com/p/search/%EA%B7%B8%EB%9E%98%EB%B9%84%ED%8B%B0%20%EC%BB%A4%ED%94%BC" target="_blank" rel="noopener">가까운 매장 찾기</a>
+  </div>
+  <div class="marquee"><div class="track" id="track"><figure class="store"><img src="assets/img/st1.webp" alt="그래비티 신방통정점" loading="lazy"><figcaption>그래비티 신방통정점</figcaption></figure><figure class="store"><img src="assets/img/st2.webp" alt="그래비티 천안 ○○점" loading="lazy"><figcaption>그래비티 천안 ○○점</figcaption></figure><figure class="store"><img src="assets/img/st3.webp" alt="그래비티 아산 ○○점" loading="lazy"><figcaption>그래비티 아산 ○○점</figcaption></figure><figure class="store"><img src="assets/img/st4.webp" alt="그래비티 ○○점" loading="lazy"><figcaption>그래비티 ○○점</figcaption></figure></div></div>
+</section>
+
+<!-- SECTION 4 · FRANCHISE -->
+<section class="sec" id="franchise">
+  <img src="assets/img/franchise.webp" alt="" loading="lazy">
+  <div class="fr__in reveal">
+    <h2>머물고 싶은 카페, 그래비티</h2>
+    <p>직접 로스팅하는 스페셜티 커피와 디저트.<br>그래비티와 함께 성공적인 창업을 시작하세요.</p>
+    <div class="bar"></div>
+    <a class="fbtn" href="#franchise">+ 창업 문의하기</a>
+  </div>
+</section>
+
+  <nav class="quick" aria-label="빠른 메뉴">
+    <a href="#franchise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>창업상담<b>신청</b></a>
+    <a href="#stores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>매장<b>찾기</b></a>
+    <a href="#top" class="quick__top" onclick="window.gravityGoFinal && window.gravityGoFinal(true);return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>맨 위로<b>TOP</b></a>
+</nav>
+<button class="skip" id="skip" type="button" aria-label="영상 건너뛰기">영상 건너뛰기<svg viewBox="0 0 12 12" fill="currentColor"><path d="M1 1.5v9L6 6zM6 1.5v9L11 6z"/></svg></button>
+
+<footer class="ft">
+  <div class="wrap ft__in">
+    <div class="ft__logo"><svg viewBox="84 67 310 68" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="GRAVITY COFFEE ROASTERS">
+<defs>
+<g>
+<g id="f-glyph-0-0">
+<path d="M 21.53 -38.67 C 10.76 -38.67 2.03 -30.59 2.03 -19.17 C 2.03 -7.68 10.76 0.32 21.53 0.32 C 31.79 0.32 39.26 -7.18 40.42 -16.03 L 40.42 -20.92 L 19.39 -20.92 L 19.39 -15.92 L 33.71 -15.92 C 32.78 -9.5 28.45 -5.32 21.53 -5.32 C 13.95 -5.32 8.45 -10.76 8.45 -19.17 C 8.45 -27.57 13.95 -32.95 21.53 -32.95 C 26.09 -32.95 29.71 -31.03 31.75 -27.18 L 39.26 -27.18 C 36.35 -34.65 29.5 -38.67 21.53 -38.67 Z M 21.53 -38.67 "/>
+</g>
+<g id="f-glyph-0-1">
+<path d="M 24.39 -26.75 C 24.39 -22.95 22.18 -20.26 17.29 -20.26 L 10.37 -20.26 L 10.37 -33.06 L 17.29 -33.06 C 22.18 -33.06 24.39 -30.59 24.39 -26.75 Z M 4.12 -38.17 L 4.12 0 L 10.37 0 L 10.37 -15.26 L 15.15 -15.26 L 23.95 0 L 31.42 0 L 21.96 -15.81 C 28.39 -17.40 30.81 -22.25 30.81 -26.75 C 30.81 -32.95 26.35 -38.17 17.29 -38.17 Z M 4.12 -38.17 "/>
+</g>
+<g id="f-glyph-0-2">
+<path d="M 29.87 0 L 36.46 0 L 22.79 -38.21 L 15.54 -38.21 L 1.87 0 L 8.40 0 L 11.15 -7.79 L 27.12 -7.79 Z M 25.37 -12.90 L 12.90 -12.90 L 19.17 -30.64 Z M 25.37 -12.90 "/>
+</g>
+<g id="f-glyph-0-3">
+<path d="M 19.06 -6.42 L 7.75 -38.17 L 1.04 -38.17 L 15.43 0 L 22.68 0 L 37.01 -38.17 L 30.42 -38.17 Z M 19.06 -6.42 "/>
+</g>
+<g id="f-glyph-0-4">
+<path d="M 4.12 0 L 10.37 0 L 10.37 -38.17 L 4.12 -38.17 Z M 4.12 0 "/>
+</g>
+<g id="f-glyph-0-5">
+<path d="M 2.14 -33.06 L 12.35 -33.06 L 12.35 0 L 18.62 0 L 18.62 -33.06 L 28.78 -33.06 L 28.78 -38.17 L 2.14 -38.17 Z M 2.14 -33.06 "/>
+</g>
+<g id="f-glyph-0-6">
+<path d="M 13.51 -13.84 L 13.51 0 L 19.76 0 L 19.76 -13.84 L 32.40 -38.17 L 25.48 -38.17 L 16.64 -19.43 L 7.79 -38.17 L 0.82 -38.17 Z M 13.51 -13.84 "/>
+</g>
+<g id="f-glyph-1-0">
+<path d="M 0.59 -5.98 C 0.59 -2.40 3.21 0.10 6.65 0.10 C 9.31 0.10 11.46 -1.29 12.26 -3.76 L 9.51 -3.76 C 8.95 -2.59 7.92 -2.03 6.64 -2.03 C 4.54 -2.03 3.06 -3.57 3.06 -5.98 C 3.06 -8.42 4.54 -9.93 6.64 -9.93 C 7.92 -9.93 8.95 -9.37 9.51 -8.23 L 12.26 -8.23 C 11.46 -10.67 9.31 -12.09 6.65 -12.09 C 3.21 -12.09 0.59 -9.56 0.59 -5.98 Z M 0.59 -5.98 "/>
+</g>
+<g id="f-glyph-1-1">
+<path d="M 12.82 -6 C 12.82 -9.57 10.12 -12.10 6.71 -12.10 C 3.35 -12.10 0.59 -9.57 0.59 -6 C 0.59 -2.40 3.35 0.12 6.71 0.12 C 10.10 0.12 12.82 -2.40 12.82 -6 Z M 3.06 -6 C 3.06 -8.43 4.54 -9.95 6.71 -9.95 C 8.87 -9.95 10.37 -8.43 10.37 -6 C 10.37 -3.57 8.87 -2.01 6.71 -2.01 C 4.54 -2.01 3.06 -3.57 3.06 -6 Z M 3.06 -6 "/>
+</g>
+<g id="f-glyph-1-2">
+<path d="M 1.18 0 L 3.57 0 L 3.57 -5.04 L 7.39 -5.04 L 7.39 -6.95 L 3.57 -6.95 L 3.57 -10.01 L 8.56 -10.01 L 8.56 -11.93 L 1.18 -11.93 Z M 1.18 0 "/>
+</g>
+<g id="f-glyph-1-3">
+<path d="M 8.10 -11.95 L 1.18 -11.95 L 1.18 0 L 8.10 0 L 8.10 -1.95 L 3.57 -1.95 L 3.57 -5.10 L 7.59 -5.10 L 7.59 -7.01 L 3.57 -7.01 L 3.57 -10.01 L 8.10 -10.01 Z M 8.10 -11.95 "/>
+</g>
+<g id="f-glyph-1-4">
+</g>
+<g id="f-glyph-1-5">
+<path d="M 7.51 -8.23 C 7.51 -7.15 6.90 -6.45 5.57 -6.45 L 3.57 -6.45 L 3.57 -9.95 L 5.57 -9.95 C 6.90 -9.95 7.51 -9.29 7.51 -8.23 Z M 1.18 -11.93 L 1.18 0 L 3.57 0 L 3.57 -4.65 L 4.70 -4.65 L 7.34 0 L 10.10 0 L 7.25 -4.84 C 9.17 -5.35 9.96 -6.82 9.96 -8.28 C 9.96 -10.28 8.53 -11.93 5.65 -11.93 Z M 1.18 -11.93 "/>
+</g>
+<g id="f-glyph-1-6">
+<path d="M 9.29 0 L 11.82 0 L 7.53 -11.95 L 4.73 -11.95 L 0.43 0 L 2.95 0 L 3.75 -2.28 L 8.5 -2.28 Z M 7.85 -4.18 L 4.39 -4.18 L 6.12 -9.18 Z M 7.85 -4.18 "/>
+</g>
+<g id="f-glyph-1-7">
+<path d="M 9.53 -3.45 C 9.53 -7.67 3.40 -6.32 3.40 -8.71 C 3.40 -9.70 4.10 -10.15 5.04 -10.12 C 6.07 -10.10 6.70 -9.5 6.76 -8.70 L 9.39 -8.70 C 9.23 -10.85 7.56 -12.10 5.10 -12.10 C 2.65 -12.10 0.90 -10.81 0.90 -8.65 C 0.89 -4.32 7.04 -5.89 7.04 -3.29 C 7.04 -2.45 6.37 -1.84 5.25 -1.84 C 4.14 -1.84 3.5 -2.48 3.43 -3.43 L 0.87 -3.43 C 0.90 -1.18 2.82 0.12 5.29 0.12 C 8.03 0.12 9.53 -1.57 9.53 -3.45 Z M 9.53 -3.45 "/>
+</g>
+<g id="f-glyph-1-8">
+<path d="M 0.54 -10.01 L 3.73 -10.01 L 3.73 0 L 6.12 0 L 6.12 -10.01 L 9.31 -10.01 L 9.31 -11.93 L 0.54 -11.93 Z M 0.54 -10.01 "/>
+</g>
+</g>
+</defs>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#f-glyph-0-0" x="84.43" y="107.13"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#f-glyph-0-1" x="142.26" y="107.13"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#f-glyph-0-2" x="186.86" y="107.13"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#f-glyph-0-3" x="232.83" y="107.13"/>
+<use xlink:href="#f-glyph-0-4" x="286.32" y="107.13"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#f-glyph-0-5" x="316.20" y="107.13"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#f-glyph-0-6" x="359.26" y="107.13"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#f-glyph-1-0" x="142.74" y="133.32"/>
+<use xlink:href="#f-glyph-1-1" x="158.62" y="133.32"/>
+<use xlink:href="#f-glyph-1-2" x="174.79" y="133.32"/>
+<use xlink:href="#f-glyph-1-2" x="186.60" y="133.32"/>
+<use xlink:href="#f-glyph-1-3" x="198.41" y="133.32"/>
+<use xlink:href="#f-glyph-1-3" x="210.26" y="133.32"/>
+<use xlink:href="#f-glyph-1-4" x="222.10" y="133.32"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#f-glyph-1-5" x="228.92" y="133.32"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#f-glyph-1-1" x="242.28" y="133.32"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#f-glyph-1-6" x="257.77" y="133.32"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#f-glyph-1-7" x="272.42" y="133.32"/>
+<use xlink:href="#f-glyph-1-8" x="285.59" y="133.32"/>
+<use xlink:href="#f-glyph-1-3" x="298.20" y="133.32"/>
+<use xlink:href="#f-glyph-1-5" x="310.05" y="133.32"/>
+<use xlink:href="#f-glyph-1-7" x="323.76" y="133.32"/>
+</g>
+</svg></div>
+    <div><strong>그래비티 신방통정점</strong><br>충남 천안시 동남구 통정2길 6-29</div>
+    <div class="ft__copy">© 2026 GRAVITY COFFEE ROASTERS. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="tweaks.js?v=20261124a"></script>
+<script src="scrub-engine.js"></script>
+<script>
+(function () {
+  var W = { z0: 1.1, leg1: 2.2, hold2: 1.4, leg2: 2.6, leg3: 1.6, hold5: 2.8 };
+  mountScrollWorld(document.getElementById('world'), {
+    hint: '스크롤해서 들어가기', nav: false, atmosphere: false, crossfade: 0.08,
+    sections: [
+      { id: 's0', label: '0', still: 'assets/img/s1.webp', scroll: W.z0 },
+      { id: 's1', label: '1', still: 'assets/img/s1.webp', clip: 'assets/vid/leg1.mp4', scroll: W.leg1 },
+      { id: 's2', label: '2', still: 'assets/img/s2.webp', scroll: W.hold2 },
+      { id: 's3', label: '3', still: 'assets/img/s2.webp', clip: 'assets/vid/leg2.mp4', scroll: W.leg2 },
+      { id: 's4', label: '4', still: 'assets/img/s3.webp', clip: 'assets/vid/leg3.mp4', scroll: W.leg3 },
+      { id: 's5', label: '5', still: 'assets/img/s4.webp', scroll: W.hold5 }
+    ],
+    connectors: []
+  });
+
+  var B = {}, t = 0; ['z0', 'leg1', 'hold2', 'leg2', 'leg3', 'hold5'].forEach(function (k) { B[k] = [t, t + W[k]]; t += W[k]; });
+  var HERO_END = t + 1;
+  window.GRAVITY_B = B;
+  /* final hero scene ("커피와 디저트처럼" + 가까운 가맹점 찾기 버튼 all shown) */
+  var FINAL_Y = B.hold5[0] + 0.9 * (B.hold5[1] - B.hold5[0]);
+  window.gravityGoFinal = function (smooth) { window.scrollTo({ top: Math.round(FINAL_Y * innerHeight), behavior: smooth ? 'smooth' : 'instant' }); };
+  var skipBtn = document.getElementById('skip');
+  skipBtn.addEventListener('click', function () { window.gravityGoFinal(false); });
+  var $ = function (id) { return document.getElementById(id); };
+  var hd = $('hd'), frame = $('frame'), c1 = $('c1'), c2 = $('c2'), c5 = $('c5'), info = $('info'), bean = $('beanfull'), ab = $('ab'),
+      rot = $('rot'), r1 = rot.querySelector('.r1'), rimgs = rot.querySelectorAll('img');
+  var lines = c5.querySelectorAll('.ln'), sub = $('c5sub'), cta = $('c5cta');
+  var clamp = function (x, a, b) { return Math.min(b, Math.max(a, x)); };
+  var sm = function (x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+  var prog = function (y, k) { return clamp((y - B[k][0]) / (B[k][1] - B[k][0]), 0, 1); };
+
+  function sizeFrame() {
+    var vw = innerWidth, vh = innerHeight, w, h, fx = vw / vh <= 1 ? 0.6 : 0.5;
+    if (vw / vh > 16 / 9) { w = vw; h = vw * 9 / 16; } else { h = vh; w = vh * 16 / 9; }
+    frame.style.width = w + 'px'; frame.style.height = h + 'px';
+    frame.style.left = (vw - w) * fx + 'px'; frame.style.top = (vh - h) / 2 + 'px';
+  }
+
+  var timer = null, k = 0;
+  function startRot() {
+    if (timer || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    rot.classList.add('is-turning');
+    m5.classList.add('is-turning');
+    timer = setInterval(function () {
+      k = (k + 1) % 3;
+      rimgs.forEach(function (im, j) { im.classList.toggle('is-on', j === k); });
+      r1.classList.toggle('is-off', k !== 0);
+      m5show(k);
+    }, 3200);
+  }
+  function stopRot() {
+    if (!timer) return; clearInterval(timer); timer = null; k = 0;
+    rot.classList.remove('is-turning'); r1.classList.remove('is-off');
+    rimgs.forEach(function (im) { im.classList.remove('is-on'); });
+    m5.classList.remove('is-turning'); m5show(0);
+  }
+
+  /* mobile (portrait) final scene: cup in front, cake behind, each on its own layer */
+  var m5 = $('m5'), m5g = $('m5g'), m5cake = $('m5cake'), m5cup = $('m5cup');
+  var mqM5 = matchMedia('(max-width: 860px) and (max-aspect-ratio: 1/1)');
+  function m5show(i) {
+    Array.prototype.forEach.call(m5cup.children, function (im, j) { im.classList.toggle('is-on', j === i); });
+    Array.prototype.forEach.call(m5cake.children, function (im, j) {
+      var was = im.classList.contains('is-on');
+      im.classList.toggle('is-on', j === i);
+      im.classList.toggle('is-out', was && j !== i);   /* fade in place, then reset off-stage right once invisible */
+    });
+  }
+  /* final pose (screen px): a big cup bleeding off the bottom-left, the cake smaller and tucked behind on the right.
+     u = 1 on a 375px-wide phone; the pair is pinned to the bottom and never rises above the button. */
+  var P = null, lastE = 0;
+  function m5layout() {
+    if (!mqM5.matches) return;
+    var vw = innerWidth, vh = innerHeight, anchor = vh - 10;
+    var floor = Math.max(c5.getBoundingClientRect().bottom, cta.querySelector('.btn').getBoundingClientRect().bottom) + 8;
+    /* diagonal: a smaller cake up-right, a big cup down-left (cup 380u wide, cake top 120u above the cup rim) */
+    var uw = vw / 375 * 1.05, u = Math.min(uw, (anchor - floor) / 412);
+    var sCup = 380 * u / 468, sCake = sCup * 0.55;
+    var cupY = anchor - 360 * sCup;
+    /* short screens (e.g. iPhone SE) shrink the pair; keep its centre (181u) where it sits on a full-size phone */
+    var dx = (uw - u) * 181;
+    P = { u: u,
+          cup: { x: dx - 40 * u, y: cupY, s: sCup },
+          cake: { x: dx + 175 * u - 90 * sCake, y: cupY - 120 * u - 18 * sCake, s: sCake } };
+    m5pose(lastE);
+  }
+  function tf(o, dx, dy, ds) { return 'translate(' + (o.x + dx).toFixed(1) + 'px,' + (o.y + dy).toFixed(1) + 'px) scale(' + (o.s * ds).toFixed(4) + ')'; }
+  function m5pose(e) {
+    if (!P) return; var u = P.u, r = 1 - e;
+    /* cake slides in from the back-right and settles behind the cup; the cup steps forward */
+    m5cake.style.opacity = e.toFixed(3);
+    m5cake.style.transform = tf(P.cake, 70 * u * r, 0, 1);   /* sideways only: enters from the right */
+    m5cup.style.transform = tf(P.cup, 14 * u * r, -16 * u * r, 0.93 + 0.07 * e);
+  }
+  function m5update(y, p5) {
+    if (!mqM5.matches) return;
+    m5.style.opacity = sm((y - (B.hold5[0] - 0.1)) / 0.16).toFixed(3);
+    lastE = sm((p5 - 0.28) / 0.34);
+    m5pose(lastE);
+  }
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var y = (scrollY || 0) / innerHeight;
+
+    /* scene 1: artboard 1 — the line fades as we zoom in, then the film takes over */
+    var pz = prog(y, 'z0'), p1 = prog(y, 'leg1'), ez = pz * pz * (3 - 2 * pz);
+    c1.style.opacity = 1 - sm(pz / 0.55);
+    c1.style.transform = 'scale(' + (1 + pz * 1.3) + ')';
+    c1.style.filter = 'blur(' + (sm(pz / 0.55) * 12).toFixed(1) + 'px)';
+    ab.style.transform = 'scale(' + (1 + 0.412 * ez).toFixed(4) + ')';
+    ab.style.opacity = y > B.leg1[0] ? 1 - sm(p1 / 0.07) : 1;
+    $('dim').style.opacity = y < B.leg1[0] ? 0.24 : (0.24 * (1 - sm(p1 / 0.55))).toFixed(3);   /* film eases up from artboard 1's darker level */
+
+    var a2 = sm((y - (B.hold2[0] - 0.35)) / 0.35) * (1 - sm((y - B.leg2[0]) / 0.3));
+    c2.style.opacity = a2;
+    info.style.opacity = a2;
+    info.classList.toggle('is-in', a2 > 0.4);
+    bean.style.opacity = sm((y - (B.hold2[0] - 0.05)) / 0.12) * (1 - sm((y - B.leg2[0]) / 0.18));
+
+    var light = prog(y, 'leg2') > 0.66 || y >= B.leg3[0];
+    var past = y > HERO_END - 0.05;
+    hd.classList.toggle('is-light', light && !past);
+    hd.classList.toggle('is-solid', past);
+    document.body.classList.toggle('past-hero', y > HERO_END + 0.6);
+    skipBtn.classList.toggle('is-on', y < B.hold5[0] - 0.1);
+
+    var p4 = prog(y, 'leg3'), p5 = prog(y, 'hold5'), in5 = y >= B.leg3[0];
+    lines[0].classList.toggle('is-on', in5 && p4 >= 0.35);
+    lines[1].classList.toggle('is-on', in5 && p4 >= 0.6);
+    lines[2].classList.toggle('is-on', p5 >= 0.12);
+    lines[3].classList.toggle('is-on', p5 >= 0.3);
+    sub.classList.toggle('is-on', p5 >= 0.62);
+    cta.classList.toggle('is-on', p5 >= 0.7);
+    c5.style.visibility = in5 ? 'visible' : 'hidden';
+
+    rot.classList.toggle('is-live', y >= B.hold5[0] - 0.02);
+    var m = -15 + 130 * sm((p5 - 0.28) / 0.34);
+    r1.style.setProperty('--m', m.toFixed(1) + '%');
+    if (p5 >= 0.86) startRot(); else stopRot();
+    m5update(y, p5);
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', function () { sizeFrame(); m5layout(); update(); });
+  addEventListener('load', m5layout);
+  sizeFrame(); m5layout(); update();
+
+  /* menu tabs */
+  var tabBtns = document.querySelectorAll('.tabs button');
+  tabBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      tabBtns.forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on); });
+      $('tab-coffee').hidden = b.dataset.tab !== 'coffee';
+      $('tab-dessert').hidden = b.dataset.tab !== 'dessert';
+      loops[shown()].layout(); arrowTop(); restart();
+    });
+  });
+
+  /* menu carousel: a page of 3 cards on PC (1 on phones); the arrows slide in the next page (endless) */
+  function Loop(grid) {
+    var track = document.createElement('div'); track.className = 'mtrack';
+    while (grid.firstElementChild) track.appendChild(grid.firstElementChild);
+    grid.appendChild(track);
+    var busy = false, D = 750, n = track.children.length;
+    function w() { return track.firstElementChild.offsetWidth; }
+    function per() { return parseInt(getComputedStyle(grid).getPropertyValue('--per'), 10) || 1; }
+    function step() { return Math.min(per(), n - 1); }
+    function at(x, anim) {
+      track.style.transition = anim ? 'transform ' + D + 'ms cubic-bezier(.45,.05,.25,1)' : 'none';
+      track.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
+    }
+    /* cards in the window [from, from + per) are shown; the rest fade out */
+    function focus(from) { var k = per(); Array.prototype.forEach.call(track.children, function (c, j) { var on = j >= from && j < from + k; c.classList.toggle('is-vis', on); c.setAttribute('aria-hidden', on ? 'false' : 'true'); }); }
+    this.layout = function () { if (!busy) { at(0, false); focus(0); } };
+    this.layout();
+    this.next = function () {
+      if (busy || n < 2) return; busy = true;
+      var k = step();
+      focus(k); at(-w() * k, true);
+      setTimeout(function () { for (var i = 0; i < k; i++) track.appendChild(track.firstElementChild); at(0, false); focus(0); busy = false; }, D + 20);
+    };
+    this.prev = function () {
+      if (busy || n < 2) return; busy = true;
+      var k = step();
+      for (var i = 0; i < k; i++) track.insertBefore(track.lastElementChild, track.firstElementChild);
+      at(-w() * k, false); focus(k); void track.offsetWidth;
+      focus(0); at(0, true);
+      setTimeout(function () { busy = false; }, D + 20);
+    };
+    var sx = null;
+    grid.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; stop(); }, { passive: true });
+    grid.addEventListener('touchend', function (e) {
+      if (sx == null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) (dx < 0 ? this.next : this.prev)();
+      restart();
+    }.bind(this));
+  }
+  var loops = { 'tab-coffee': new Loop($('tab-coffee')), 'tab-dessert': new Loop($('tab-dessert')) };
+  addEventListener('resize', function () { loops['tab-coffee'].layout(); loops['tab-dessert'].layout(); });
+  function shown() { return $('tab-coffee').hidden ? 'tab-dessert' : 'tab-coffee'; }
+  var mstage = document.querySelector('.mstage');
+  function arrowTop() {
+    var g = $(shown()), c = g.querySelector('.card.is-vis .card__img'); if (!c) return;
+    mstage.style.setProperty('--mnav-top', (c.getBoundingClientRect().top - mstage.getBoundingClientRect().top + c.offsetHeight * 0.063 + c.offsetWidth * 0.497) + 'px');
+  }
+  document.querySelector('.mnav--prev').addEventListener('click', function () { loops[shown()].prev(); restart(); });
+  document.querySelector('.mnav--next').addEventListener('click', function () { loops[shown()].next(); restart(); });
+  addEventListener('resize', arrowTop); addEventListener('load', function () { loops[shown()].layout(); arrowTop(); }); arrowTop();
+
+  /* auto-advance while the menu is on screen; pauses on hover / touch */
+  var auto = null, menuVisible = false, hover = false;
+  function stop() { clearInterval(auto); auto = null; }
+  function restart() {
+    stop();
+    if (!menuVisible || hover || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    auto = setInterval(function () { if (!document.hidden) loops[shown()].next(); }, 3600);
+  }
+  mstage.addEventListener('mouseenter', function () { hover = true; stop(); });
+  mstage.addEventListener('mouseleave', function () { hover = false; restart(); });
+  new IntersectionObserver(function (es) { menuVisible = es[0].isIntersecting; restart(); }, { threshold: 0.35 }).observe(mstage);
+
+  /* mobile drawer */
+  var drawer = $('drawer'), burger = $('burger');
+  function setDrawer(open) {
+    drawer.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', !open);
+    burger.setAttribute('aria-expanded', open);
+    document.body.classList.toggle('drawer-open', open);
+    if (open) $('drawerClose').focus(); else burger.focus({ preventScroll: true });
+  }
+  burger.addEventListener('click', function () { setDrawer(true); });
+  $('drawerClose').addEventListener('click', function () { setDrawer(false); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('is-open')) setDrawer(false); });
+  drawer.querySelectorAll('[data-sub]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open); $(b.dataset.sub).classList.toggle('is-open', open);
+    });
+  });
+  drawer.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (a.dataset.tab) document.querySelector('.tabs button[data-tab="' + a.dataset.tab + '"]').click();
+      setDrawer(false);
+    });
+  });
+
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { threshold: 0.25 });
+  document.querySelectorAll('.reveal, .pick').forEach(function (el) { io.observe(el); });
+
+  var tr = $('track'); tr.innerHTML += tr.innerHTML;
+})();
+</script>
+<script src="tweaks-panel.js"></script>
+</body>
+</html>
