@@ -56,6 +56,7 @@
   .hd__logo svg { width: 100%; height: auto; display: block; }
   .hd__nav { position: absolute; left: 50%; translate: -50% 0; display: flex; gap: 30px; font-size: .95rem; font-weight: 500; white-space: nowrap; } /* menu in the middle */
   .hd__cta { margin-left: auto; }
+  html body .hd .hd__nav a { left: 0 !important; top: 0 !important; } /* menu position is fixed by the layout; an old drag offset saved in the edit panel (x -900) pushed it off screen */
   @media (max-width: 1024px) { .hd__nav { gap: 22px; } }
   .hd__nav a { text-decoration: none; opacity: .85; transition: opacity .2s; }
   .hd__nav a:hover { opacity: 1; }
