@@ -25,30 +25,68 @@
   .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s ease; }
   .reveal.is-in { opacity: 1; transform: none; }
 
-  /* header */
+  /* text size unit (same as main page): fixed on PC; from tablet width (1024px) down it shrinks with the screen */
+  :root { --u: 1px; }
+  @media (max-width: 1024px) { :root { --u: calc(100vw / 1024); } }
+
+  /* header — same look as the main page */
   .hd { position: fixed; top: 0; left: 0; right: 0; z-index: 300; height: 76px; display: flex; align-items: center; gap: 28px;
-        padding: 0 clamp(18px, 4vw, 56px); color: var(--paper); transition: background .4s, box-shadow .4s; }
-  .hd.is-solid { background: rgba(11,9,8,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(217,164,65,.18); }
+        padding: 0 max(clamp(18px, 4vw, 56px), calc((100% - 1080px) / 2)); color: #F4EFE6; transition: color .6s, background .4s, box-shadow .4s; }
+  .hd.is-solid { background: rgba(11,9,8,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #F4EFE6; box-shadow: 0 1px 0 rgba(217,164,65,.18); }
   .hd__logo { display: block; width: 128px; color: inherit; }
   .hd__logo svg { width: 100%; height: auto; display: block; }
-  .hd__nav { display: flex; gap: 30px; margin-left: auto; font-size: .95rem; font-weight: 500; }
+  .hd__nav { position: absolute; left: 50%; translate: -50% 0; display: flex; gap: 40px; font-size: .95rem; font-weight: 500; white-space: nowrap; }
+  .hd__cta { margin-left: auto; }
+  @media (max-width: 1024px) { .hd__nav { gap: 32px; } }
   .hd__nav a { text-decoration: none; opacity: .85; transition: opacity .2s; }
-  .hd__nav a:hover, .hd__nav a[aria-current] { opacity: 1; }
-  .hd__nav a[aria-current] { color: var(--gold); }
-  .hd__cta { text-decoration: none; font-size: .9rem; font-weight: 600; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--gold-soft); transition: background .25s, color .25s; white-space: nowrap; }
-  .hd__cta:hover { background: var(--gold-soft); color: var(--dark); }
-  .hd__back { display: none; margin-left: auto; align-items: center; gap: 6px; text-decoration: none; font-size: .85rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(244,239,230,.35); }
+  .hd__nav a:hover { opacity: 1; }
+  .hd__cta { text-decoration: none; font-size: .9rem; font-weight: 600; padding: 10px 20px; border-radius: 999px;
+             border: 1px solid var(--gold-soft); transition: background .25s, color .25s; white-space: nowrap; }
+  .hd__cta:hover { background: var(--gold-soft); color: #0B0908; }
+
+  /* mobile header buttons + drawer */
+  .hd__icons { display: none; margin-left: auto; align-items: center; gap: 6px; }
+  .hd__icon { display: grid; place-items: center; width: 40px; height: 40px; border: 0; padding: 0; background: none; color: inherit; cursor: pointer; text-decoration: none; }
+  .hd__icon svg { width: 24px; height: 24px; }
+  .drawer { position: fixed; inset: 0; z-index: 500; display: flex; flex-direction: column; overflow: hidden auto; background: var(--gold); color: #1C1611;
+            padding: 16px 26px calc(40px + env(safe-area-inset-bottom)); visibility: hidden; opacity: 0; transform: translateY(-12px);
+            transition: opacity .35s ease, transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s .45s; }
+  .drawer.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity .35s ease, transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s; }
+  .drawer__top { position: relative; height: 46px; display: grid; place-items: center; }
+  .drawer__logo { width: 112px; color: #1C1611; } .drawer__logo svg { width: 100%; height: auto; display: block; }
+  .drawer__close { position: absolute; right: -6px; top: 50%; translate: 0 -50%; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #F8EFE1; color: #1C1611; display: grid; place-items: center; cursor: pointer; }
+  .drawer__close svg { width: 16px; height: 16px; }
+  .drawer__nav { margin-top: 26px; display: flex; flex-direction: column; }
+  .drawer__nav > a, .drawer__nav > button { display: flex; align-items: center; gap: 10px; padding: 13px 0; font: inherit; font-size: 1.32rem; font-weight: 800; letter-spacing: -.01em; color: inherit; text-decoration: none; background: none; border: 0; cursor: pointer; text-align: left; }
+  .drawer__nav > button::after { content: ""; border: 7px solid transparent; border-top: 9px solid currentColor; border-bottom: 0; margin-top: 2px; transition: transform .3s; }
+  .drawer__nav > button[aria-expanded="true"]::after { transform: rotate(180deg); }
+  .drawer__sub { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+  .drawer__sub > div { overflow: hidden; display: flex; flex-direction: column; }
+  .drawer__sub.is-open { grid-template-rows: 1fr; }
+  .drawer__sub a { padding: 7px 0 7px 16px; font-size: 1.02rem; font-weight: 600; text-decoration: none; color: rgba(28,22,17,.78); }
+  .drawer__sub a:last-child { margin-bottom: 8px; }
+  .drawer__pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 5px 18px 5px 5px; border-radius: 999px; background: #1C1611; color: #F8EFE1; text-decoration: none; font-weight: 700; font-size: .95rem; }
+  .drawer__pill i { width: 32px; height: 32px; border-radius: 50%; background: #F8EFE1; color: #1C1611; display: grid; place-items: center; font-style: normal; }
+  .drawer__pill i svg { width: 14px; height: 14px; }
+  .drawer__meta { margin: 26px 0 0; font-size: .82rem; font-weight: 700; }
+  .drawer__chips { display: flex; gap: 8px; margin-top: 10px; }
+  .drawer__chips a { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding: 0 14px; border-radius: 999px; background: #F8EFE1; color: #1C1611; text-decoration: none; font-size: .85rem; font-weight: 700; }
+  .drawer__chips a svg { width: 18px; height: 18px; }
+  .drawer__beans { position: absolute; left: 0; right: 0; bottom: 0; height: 160px; pointer-events: none; }
+  .drawer__beans img { position: absolute; width: 74px; opacity: .9; filter: drop-shadow(0 8px 10px rgba(60,30,0,.35)); }
+  body.drawer-open { overflow: hidden; }
+  @media (max-width: 768px) { /* phones: menu moves into the ☰ button (same as main page) */
+    .hd { height: 62px; } .hd__nav { display: none; } .hd__logo { width: 104px; } .hd__cta { display: none; } .hd__icons { display: flex; }
+  }
 
   /* hero */
-  .hero { position: relative; height: 100vh; min-height: 600px; overflow: hidden; display: flex; align-items: flex-end; }
+  .hero { position: relative; height: 550px; overflow: hidden; display: flex; align-items: center; padding-top: 76px; } /* 550px including the header */
   .hero video, .hero .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.5) 50%, rgba(0,0,0,.15) 100%), linear-gradient(0deg, rgba(11,9,8,1) 0%, rgba(11,9,8,0) 30%); }
-  .hero__in { position: relative; z-index: 2; padding-bottom: clamp(70px, 14vh, 150px); }
-  .crumb { display: flex; gap: 8px; font-size: .82rem; color: var(--muted); margin-bottom: 22px; }
-  .crumb a { text-decoration: none; } .crumb a:hover { color: var(--paper); }
-  .hero h1 { margin: 16px 0 0; font-size: clamp(2.5rem, 5.6vw, 5.4rem); line-height: 1.1; letter-spacing: -.04em; font-weight: 800; }
+  .hero__in { position: relative; z-index: 2; }
+  .hero h1 { margin: 0; font-size: clamp(18px, calc(25 * var(--u)), 25px); line-height: 1.1; letter-spacing: -.04em; font-weight: 800; }
   .hero h1 em { font-style: normal; color: var(--gold); }
-  .hero p { margin: 24px 0 0; max-width: 520px; font-size: clamp(1rem, 1.15vw, 1.15rem); line-height: 1.75; color: #D8CFC2; }
+  .hero p { margin: 16px 0 0; max-width: 520px; font-size: clamp(12px, calc(14 * var(--u)), 14px); line-height: 1.75; color: #D8CFC2; }
   .scrolldown { position: absolute; z-index: 2; left: 50%; bottom: 26px; translate: -50% 0; font-size: .72rem; letter-spacing: .24em; color: var(--muted); text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .scrolldown i { width: 1px; height: 38px; background: linear-gradient(var(--gold-soft), transparent); animation: drip 1.8s ease-in-out infinite; transform-origin: top; }
   @keyframes drip { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
@@ -121,8 +159,7 @@
   .ft__copy { width: 100%; margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(217,164,65,.15); font-size: .8rem; color: #6E6256; }
 
   @media (max-width: 860px) {
-    .hd { height: 62px; } .hd__logo { width: 104px; } .hd__nav, .hd__cta { display: none; } .hd__back { display: inline-flex; }
-    .hero { min-height: 560px; } .scrolldown { display: none; }
+    .hero { padding-top: 62px; } .scrolldown { display: none; }
     .philo__head { grid-template-columns: 1fr; }
     .pillars, .lv__cols { grid-template-columns: 1fr; }
     .step { grid-template-columns: 1fr; gap: 26px; }
@@ -240,16 +277,44 @@
     <a href="index.html#menu">메뉴</a><a href="roasting.html" aria-current="page">로스팅</a><a href="index.html#stores">가맹점</a><a href="index.html#franchise">창업문의</a>
   </nav>
   <a class="hd__cta" href="index.html#stores">가까운 가맹점 찾기</a>
-  <a class="hd__back" href="index.html">← 메인으로</a>
+  <div class="hd__icons">
+    <a class="hd__icon" href="index.html#stores" aria-label="가맹점 찾기"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg></a>
+    <button class="hd__icon" id="burger" type="button" aria-label="메뉴 열기" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
+  </div>
 </header>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="전체 메뉴" aria-hidden="true">
+  <div class="drawer__top">
+    <a class="drawer__logo" href="index.html" aria-label="GRAVITY COFFEE ROASTERS"><svg viewBox="84 67 310 68" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g fill="currentColor"><use xlink:href="#h-glyph-0-0" x="84.43" y="107.13"/><use xlink:href="#h-glyph-0-1" x="142.26" y="107.13"/><use xlink:href="#h-glyph-0-2" x="186.86" y="107.13"/><use xlink:href="#h-glyph-0-3" x="232.83" y="107.13"/><use xlink:href="#h-glyph-0-4" x="286.32" y="107.13"/><use xlink:href="#h-glyph-0-5" x="316.20" y="107.13"/><use xlink:href="#h-glyph-0-6" x="359.26" y="107.13"/></g></svg></a>
+    <button class="drawer__close" id="drawerClose" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+  </div>
+  <nav class="drawer__nav" aria-label="전체 메뉴">
+    <button type="button" aria-expanded="false" data-sub="dsub-menu">메뉴</button>
+    <div class="drawer__sub" id="dsub-menu"><div><a href="index.html#menu" data-tab="coffee">커피&amp;음료</a><a href="index.html#menu" data-tab="dessert">디저트</a></div></div>
+    <a href="roasting.html">로스팅</a>
+    <a href="index.html#beans">원두 구매</a>
+    <a href="index.html#stores">가맹점</a>
+    <a href="index.html#franchise">창업문의</a>
+  </nav>
+  <a class="drawer__pill" href="index.html#franchise"><i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 2l5 5-5 5"/></svg></i>창업 문의하기</a>
+  <p class="drawer__meta">가까운 그래비티를 찾아보세요</p>
+  <div class="drawer__chips">
+    <a href="https://map.naver.com/p/search/%EA%B7%B8%EB%9E%98%EB%B9%84%ED%8B%B0%20%EC%BB%A4%ED%94%BC" target="_blank" rel="noopener" aria-label="네이버 지도에서 매장 찾기"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg></a>
+    <a href="index.html#stores">가맹점</a>
+    <a href="index.html#beans">원두</a>
+  </div>
+  <div class="drawer__beans" aria-hidden="true">
+    <img src="assets/img/bean_overlay.webp" alt="" style="left:-18px;bottom:-14px;transform:rotate(-24deg)">
+    <img src="assets/img/bean_overlay.webp" alt="" style="left:34%;bottom:26px;width:58px;transform:rotate(38deg)">
+    <img src="assets/img/bean_overlay.webp" alt="" style="right:-10px;bottom:4px;width:88px;transform:rotate(-62deg)">
+  </div>
+</div>
 
 <main>
 <section class="hero">
   <img class="poster" src="assets/img/roast.webp" alt="">
   <video src="assets/vid/roast.mp4" muted loop playsinline autoplay preload="metadata" poster="assets/img/roast.webp"></video>
   <div class="wrap hero__in reveal">
-    <nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a><span>/</span><span>로스팅</span></nav>
-    <span class="eyebrow">ROASTERY</span>
     <h1>한 잔의 맛은<br><em>로스팅</em>에서 결정됩니다.</h1>
     <p>그래비티는 좋은 생두를 고르는 일부터 볶고, 맛보고, 기다리는 일까지 모두 직접 합니다. 매일 같은 맛을 내기 위해 매번 처음처럼 볶습니다.</p>
   </div>
@@ -495,6 +560,24 @@
   var hd = document.getElementById('hd');
   function onScroll() { hd.classList.toggle('is-solid', scrollY > 40); }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  /* mobile drawer (same as main page) */
+  var drawer = document.getElementById('drawer'), burger = document.getElementById('burger'), closeBtn = document.getElementById('drawerClose');
+  function setDrawer(open) {
+    drawer.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', !open);
+    burger.setAttribute('aria-expanded', open);
+    document.body.classList.toggle('drawer-open', open);
+    if (open) closeBtn.focus(); else burger.focus({ preventScroll: true });
+  }
+  burger.addEventListener('click', function () { setDrawer(true); });
+  closeBtn.addEventListener('click', function () { setDrawer(false); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('is-open')) setDrawer(false); });
+  drawer.querySelectorAll('[data-sub]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open); document.getElementById(b.dataset.sub).classList.toggle('is-open', open);
+    });
+  });
   var els = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
   var io = new IntersectionObserver(function (es) {
