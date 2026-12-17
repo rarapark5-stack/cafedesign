@@ -147,7 +147,8 @@
   /* same layout as the reference (Swiper: centeredSlides, slidesPerView 4 / gap 80px on PC, 3 / 50px on tablets, 2 / 20px on phones) */
   .mstage { --spv: 4; --gap: 80px; --cw: 290px; }
   @media (max-width: 1024px) { .mstage { --spv: 3; --gap: 50px; } }
-  @media (max-width: 768px) { .mstage { --spv: 2; --gap: 20px; } }
+  @media (max-width: 768px) { .mstage { --spv: 2; --gap: 36px; } /* phones: arrows sit in the gaps right beside the centre menu */
+    .mnav { color: #2B231C; } .mnav svg path { stroke-width: 5; } }
   .grid { overflow: visible; touch-action: pan-y; position: relative; left: 50%; width: min(1480px, calc(100vw - 40px)); translate: -50% 0; }
   .grid[hidden] { display: none; }
   .mtrack { display: flex; gap: var(--gap); width: max-content; will-change: transform; }
@@ -323,7 +324,7 @@
     html body #c5 #c5cta .btn { top: 0 !important; }   /* keep the button right under the copy on every phone */
     #m5 { display: block; }
     .mstage { width: calc(100% - 64px); padding-left: 0; padding-right: 0; }
-    .mnav { width: 13px; height: 28px; } .mnav--prev { left: -24px; } .mnav--next { right: -24px; }
+    .mnav { width: 13px; height: 28px; }
     .tabs { gap: 12px; } .tabs button { padding: 10px 26px; font-size: .95rem; }
     .card__img { width: 84%; } .card__body { padding: 22px 6% 6px; } .card__body strong { font-size: 1.25rem; } .card__body span { font-size: .9rem; }
     .pick__in { grid-template-columns: 1fr; } .store { width: 260px; height: 210px; }
