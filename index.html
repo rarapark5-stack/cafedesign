@@ -292,12 +292,14 @@
   .quick a:hover { background: #E07F17; color: #1C1611; }
   .quick svg { display: block; width: 28px; height: 28px; margin: 0 auto 6px; padding: 6px; border-radius: 50%; background: #fff; color: #1C1611; }
   .quick b { display: block; font-size: .8rem; white-space: nowrap; }
-  .skip { position: fixed; z-index: 260; right: clamp(14px, 1.8vw, 32px); bottom: calc(clamp(14px, 2.4vh, 28px) + env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 6px;
-    padding: 7px 13px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; background: rgba(28,22,17,.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-    color: #fff; font: inherit; font-size: .74rem; font-weight: 500; letter-spacing: .02em; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s, background .2s; }
+  /* skip button: centred just above the "스크롤해서 들어가기" hint, bigger and with a gold edge so it is easy to spot */
+  .skip { position: fixed; z-index: 260; left: 50%; translate: -50% 0; bottom: calc(26px + 78px + env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    padding: 10px 20px; border: 1px solid rgba(217,164,65,.85); border-radius: 999px; background: rgba(28,22,17,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    box-shadow: 0 4px 16px rgba(0,0,0,.25); color: #fff; font: inherit; font-size: .88rem; font-weight: 600; letter-spacing: .02em; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s, background .2s; }
   .skip.is-on { opacity: 1; visibility: visible; transition: opacity .3s, background .2s; }
   .skip:hover { background: rgba(28,22,17,.88); }
-  .skip svg { width: 11px; height: 11px; }
+  .skip svg { width: 12px; height: 12px; color: #D9A441; }
+  @media (max-width: 860px) { .skip { bottom: calc(20px + 78px + env(safe-area-inset-bottom)); } }
 
   /* footer: centred — round icon row, label + value list, policy links, copyright */
   .ft { position: relative; z-index: 80; background: #F3EFEA; color: #3F3A35; padding: 72px 0 56px; font-size: .95rem; line-height: 1.6; text-align: center; border-top: 1px solid #E4DED6; }
