@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>메뉴 | 그래비티 커피 로스터스</title>
+<meta name="description" content="그래비티 커피 로스터스의 커피와 디저트 메뉴, 영양정보를 확인하세요." />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  @font-face { font-family: "Poppins EN"; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.0.8/files/poppins-latin-400-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Poppins EN Medium"; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.0.8/files/poppins-latin-600-normal.woff2") format("woff2"); }
+  :root {
+    --gold: #F5962F; --gold-soft: #C9A15A; --ink: #1C1611; --cream: #F8EFE1; --beige: #EAE3D8; --dark: #0B0908; --paper: #F4EFE6; --muted: #A39886;
+    --font: "Poppins EN", "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; background: var(--dark); color: var(--paper); font-family: var(--font); word-break: keep-all; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img, video { display: block; max-width: 100%; }
+  .wrap { width: min(1200px, calc(100% - 40px)); margin: 0 auto; }
+  .eyebrow { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .28em; color: var(--gold-soft); }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s ease; }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  /* text size unit (same as main page): fixed on PC; from tablet width (1024px) down it shrinks with the screen */
+  :root { --u: 1px; }
+  @media (max-width: 1024px) { :root { --u: calc(100vw / 1024); } }
+
+  /* header — same look as the main page */
+  .hd { position: fixed; top: 0; left: 0; right: 0; z-index: 300; height: 76px; display: flex; align-items: center; gap: 28px;
+        padding: 0 max(clamp(18px, 4vw, 56px), calc((100% - 1080px) / 2)); color: #F4EFE6; transition: color .6s, background .4s, box-shadow .4s; }
+  .hd.is-solid { background: rgba(11,9,8,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #F4EFE6; box-shadow: 0 1px 0 rgba(217,164,65,.18); }
+  .hd__logo { display: block; width: 128px; color: inherit; }
+  .hd__logo svg { width: 100%; height: auto; display: block; }
+  .hd__nav { position: absolute; left: 50%; translate: -50% 0; display: flex; gap: 40px; font-size: .95rem; font-weight: 500; white-space: nowrap; }
+  .hd__cta { margin-left: auto; }
+  @media (max-width: 1024px) { .hd__nav { gap: 32px; } }
+  .hd__nav a { text-decoration: none; opacity: .85; transition: opacity .2s; font-size: clamp(14px, calc(21 * var(--u)), 21px); } /* same menu text as the main page: 21px on PC, shrinks from tablet width (1024px) */
+  .hd__nav a:hover { opacity: 1; }
+  .hd__cta { text-decoration: none; font-size: .9rem; font-weight: 600; padding: 10px 20px; border-radius: 999px;
+             border: 1px solid var(--gold-soft); transition: background .25s, color .25s; white-space: nowrap; }
+  .hd__cta:hover { background: var(--gold-soft); color: #0B0908; }
+
+  /* mobile header buttons + drawer */
+  .hd__icons { display: none; margin-left: auto; align-items: center; gap: 6px; }
+  .hd__icon { display: grid; place-items: center; width: 40px; height: 40px; border: 0; padding: 0; background: none; color: inherit; cursor: pointer; text-decoration: none; }
+  .hd__icon svg { width: 24px; height: 24px; }
+  .drawer { position: fixed; inset: 0; z-index: 500; display: flex; flex-direction: column; overflow: hidden auto; background: var(--gold); color: #1C1611;
+            padding: 16px 26px calc(40px + env(safe-area-inset-bottom)); visibility: hidden; opacity: 0; transform: translateY(-12px);
+            transition: opacity .35s ease, transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s .45s; }
+  .drawer.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity .35s ease, transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s; }
+  .drawer__top { position: relative; height: 46px; display: grid; place-items: center; }
+  .drawer__logo { width: 112px; color: #1C1611; } .drawer__logo svg { width: 100%; height: auto; display: block; }
+  .drawer__close { position: absolute; right: -6px; top: 50%; translate: 0 -50%; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #F8EFE1; color: #1C1611; display: grid; place-items: center; cursor: pointer; }
+  .drawer__close svg { width: 16px; height: 16px; }
+  .drawer__nav { margin-top: 26px; display: flex; flex-direction: column; }
+  .drawer__nav > a, .drawer__nav > button { display: flex; align-items: center; gap: 10px; padding: 13px 0; font: inherit; font-size: 1.32rem; font-weight: 800; letter-spacing: -.01em; color: inherit; text-decoration: none; background: none; border: 0; cursor: pointer; text-align: left; }
+  .drawer__nav > button::after { content: ""; border: 7px solid transparent; border-top: 9px solid currentColor; border-bottom: 0; margin-top: 2px; transition: transform .3s; }
+  .drawer__nav > button[aria-expanded="true"]::after { transform: rotate(180deg); }
+  .drawer__sub { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+  .drawer__sub > div { overflow: hidden; display: flex; flex-direction: column; }
+  .drawer__sub.is-open { grid-template-rows: 1fr; }
+  .drawer__sub a { padding: 7px 0 7px 16px; font-size: 1.02rem; font-weight: 600; text-decoration: none; color: rgba(28,22,17,.78); }
+  .drawer__sub a:last-child { margin-bottom: 8px; }
+  .drawer__pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 5px 18px 5px 5px; border-radius: 999px; background: #1C1611; color: #F8EFE1; text-decoration: none; font-weight: 700; font-size: .95rem; }
+  .drawer__pill i { width: 32px; height: 32px; border-radius: 50%; background: #F8EFE1; color: #1C1611; display: grid; place-items: center; font-style: normal; }
+  .drawer__pill i svg { width: 14px; height: 14px; }
+  .drawer__meta { margin: 26px 0 0; font-size: .82rem; font-weight: 700; }
+  .drawer__chips { display: flex; gap: 8px; margin-top: 10px; }
+  .drawer__chips a { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding: 0 14px; border-radius: 999px; background: #F8EFE1; color: #1C1611; text-decoration: none; font-size: .85rem; font-weight: 700; }
+  .drawer__chips a svg { width: 18px; height: 18px; }
+  .drawer__beans { position: absolute; left: 0; right: 0; bottom: 0; height: 160px; pointer-events: none; }
+  .drawer__beans img { position: absolute; width: 74px; opacity: .9; filter: drop-shadow(0 8px 10px rgba(60,30,0,.35)); }
+  body.drawer-open { overflow: hidden; }
+  @media (max-width: 768px) { /* phones: menu moves into the ☰ button (same as main page) */
+    .hd { height: 62px; } .hd__nav { display: none; } .hd__logo { width: 104px; } .hd__cta { display: none; } .hd__icons { display: flex; }
+  }
+
+  /* hero */
+  .hero { position: relative; height: 550px; overflow: hidden; display: flex; align-items: center; padding-top: 76px; } /* 550px including the header */
+  .hero video, .hero .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.5) 50%, rgba(0,0,0,.15) 100%), linear-gradient(0deg, rgba(11,9,8,1) 0%, rgba(11,9,8,0) 30%); }
+  .hero__in { position: relative; z-index: 2; }
+  .hero__in { text-align: center; }
+  .hero h1 { margin: 0; font-size: clamp(26px, calc(50 * var(--u)), 50px); line-height: 1.2; letter-spacing: -.04em; font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .scrolldown { position: absolute; z-index: 2; left: 50%; bottom: 26px; translate: -50% 0; font-size: .72rem; letter-spacing: .24em; color: var(--muted); text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .scrolldown i { width: 1px; height: 38px; background: linear-gradient(var(--gold-soft), transparent); animation: drip 1.8s ease-in-out infinite; transform-origin: top; }
+  @keyframes drip { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+  /* philosophy */
+  .philo { background: var(--cream); color: #2B231C; padding: clamp(100px, 15vh, 170px) 0; }
+  .philo__head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 80px; align-items: end; }
+  .philo h2 { margin: 14px 0 0; font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: 1.22; letter-spacing: -.03em; font-weight: 300; }
+  .philo h2 b { font-weight: 800; }
+  .philo__lead { margin: 0; font-size: 1.05rem; line-height: 1.85; color: #5B4E42; }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: clamp(60px, 9vh, 96px); }
+  .pillar { padding: 34px 30px 36px; border-radius: 18px; background: #fff; box-shadow: 0 18px 40px rgba(60,40,20,.06); }
+  .pillar svg { width: 44px; height: 44px; color: var(--gold); }
+  .pillar h3 { margin: 22px 0 0; font-size: 1.3rem; letter-spacing: -.02em; }
+  .pillar p { margin: 12px 0 0; font-size: .96rem; line-height: 1.75; color: #6E6256; }
+
+  /* process */
+  .process { padding: clamp(100px, 15vh, 170px) 0; background: var(--dark); }
+  .sec-title { text-align: center; }
+  .sec-title h2 { margin: 14px 0 0; font-size: clamp(2rem, 3.4vw, 3.2rem); letter-spacing: -.03em; font-weight: 700; }
+  .sec-title p { margin: 18px auto 0; max-width: 560px; color: var(--muted); line-height: 1.75; }
+  .steps { margin-top: clamp(60px, 9vh, 100px); display: grid; gap: clamp(70px, 11vh, 130px); }
+  .step { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(36px, 6vw, 90px); align-items: center; }
+  .step:nth-child(even) .step__media { order: 2; }
+  .step__media { position: relative; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: #1a1411; }
+  .step__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+  .step.is-in .step__media img { transform: scale(1.04); }
+  .step__num { font-family: "Poppins EN Medium", "Pretendard Variable", Pretendard, sans-serif; font-size: clamp(3.6rem, 6vw, 5.6rem); font-weight: 600; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(245,150,47,.75); letter-spacing: -.02em; }
+  .step h3 { margin: 22px 0 0; font-size: clamp(1.6rem, 2.4vw, 2.3rem); letter-spacing: -.03em; }
+  .step p { margin: 18px 0 0; line-height: 1.85; color: #CFC5B8; max-width: 460px; }
+
+  /* roast levels */
+  .levels { background: var(--beige); color: var(--ink); padding: clamp(100px, 15vh, 170px) 0; }
+  .levels .sec-title p { color: #6E6256; }
+  .lv { margin-top: clamp(50px, 8vh, 80px); }
+  .lv__bar { height: 14px; border-radius: 999px; background: linear-gradient(90deg, #C9945B 0%, #9A5E2E 35%, #5E3518 68%, #2A170B 100%); }
+  .lv__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 26px; }
+  .lv__col { padding: 30px 28px 32px; border-radius: 16px; background: rgba(255,255,255,.6); }
+  .lv__dot { width: 46px; height: 46px; border-radius: 50%; box-shadow: inset 0 -6px 12px rgba(0,0,0,.25); }
+  .lv__col h3 { margin: 20px 0 0; font-size: 1.25rem; letter-spacing: -.02em; }
+  .lv__col h3 small { display: block; margin-top: 4px; font-size: .78rem; font-weight: 700; letter-spacing: .2em; color: #9A7B55; }
+  .lv__col p { margin: 12px 0 0; font-size: .95rem; line-height: 1.75; color: #5B4E42; }
+  .lv__notes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .lv__notes span { font-size: .8rem; padding: 6px 12px; border-radius: 999px; background: #fff; color: #4A3C30; }
+
+  /* beans cta */
+  .take { position: relative; overflow: hidden; padding: clamp(90px, 13vh, 140px) 0; background: radial-gradient(120% 90% at 80% 50%, #3a2716 0%, #120d0a 60%); }
+  .take__in { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .take h2 { margin: 14px 0 0; font-size: clamp(2rem, 3.4vw, 3.2rem); line-height: 1.2; letter-spacing: -.03em; font-weight: 700; }
+  .take h2 em { font-style: normal; color: var(--gold); }
+  .take p { margin: 18px 0 0; line-height: 1.8; color: #CFC5B8; }
+  .take__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; padding: 15px 30px; border-radius: 999px; transition: background .25s, color .25s, border-color .25s; }
+  .btn--fill { background: var(--gold); color: #1C1611; }
+  .btn--fill:hover { background: #E07F17; }
+  .btn--line { border: 1px solid rgba(244,239,230,.45); }
+  .btn--line:hover { border-color: var(--paper); background: rgba(244,239,230,.08); }
+  .btn::after { content: "→"; }
+  .take img { width: min(520px, 100%); margin-left: auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,.5)); }
+
+  /* footer — same as the main page */
+  .ft { position: relative; z-index: 80; background: #F3EFEA; color: #3F3A35; padding: 72px 0 56px; font-size: .95rem; line-height: 1.6; text-align: center; border-top: 1px solid #E4DED6; }
+  .ft__sns { display: flex; justify-content: center; gap: 22px; }
+  .ft__sns a { width: 54px; height: 54px; border-radius: 50%; background: #E7E2DC; color: #5A5550; display: grid; place-items: center; transition: background .2s, color .2s; }
+  .ft__sns a:hover { background: #2B231C; color: #F3EFEA; }
+  .ft__sns svg { width: 26px; height: 26px; }
+  .ft__info { margin: 52px auto 0; max-width: 1080px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 44px; }
+  .ft__info span { white-space: nowrap; }
+  .ft__info b { margin-right: 10px; color: #1C1611; font-weight: 700; }
+  .ft__links { margin-top: 56px; display: flex; justify-content: center; gap: 36px; }
+  .ft__links a { color: #1C1611; text-decoration: none; font-size: 1rem; }
+  .ft__links a:hover { text-decoration: underline; }
+  .ft__copy { margin-top: 56px; color: #5E5852; font-size: .95rem; }
+  @media (max-width: 768px) {
+    .ft { padding-top: 54px; font-size: .85rem; }
+    .ft__sns { gap: 14px; } .ft__sns a { width: 46px; height: 46px; } .ft__sns svg { width: 22px; height: 22px; }
+    .ft__info { margin-top: 36px; padding: 0 20px; gap: 8px 22px; } .ft__info span { white-space: normal; }
+    .ft__links { margin-top: 36px; gap: 22px; } .ft__copy { margin-top: 36px; padding: 0 20px; }
+  }
+
+  @media (max-width: 860px) {
+    .hero { padding-top: 62px; } .scrolldown { display: none; }
+    .philo__head { grid-template-columns: 1fr; }
+    .pillars, .lv__cols { grid-template-columns: 1fr; }
+    .step { grid-template-columns: 1fr; gap: 26px; }
+    .step:nth-child(even) .step__media { order: 0; }
+    .take__in { grid-template-columns: 1fr; }
+    .take img { margin: 10px auto 0; width: 82%; }
+  }
+  @media (max-width: 768px) {
+    .hero { height: 450px; } /* phones: top area 100px shorter */
+    .hero h1 { font-size: 1.9rem; } /* same as the main page's section titles on phones */
+    .ft { text-align: left; padding-left: 24px; padding-right: 24px; }
+    .ft__sns, .ft__info, .ft__links { justify-content: flex-start; }
+    .ft__info { flex-direction: column; padding: 0; gap: 6px; } .ft__copy { padding: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1 !important; transform: none !important; transition: none; }
+    .scrolldown i { animation: none; }
+  }
+  /* ===== menu page ===== */
+  .hero::after { background: linear-gradient(0deg, rgba(0,0,0,.55), rgba(0,0,0,.55)), linear-gradient(0deg, rgba(11,9,8,1) 0%, rgba(11,9,8,0) 30%); }
+  .mlist { background: var(--cream); color: #2B231C; padding: clamp(90px, 13vh, 140px) 0 clamp(100px, 15vh, 160px); }
+  .mlist__head { text-align: center; }
+  .mlist__kicker { margin: 0; font-size: clamp(1rem, 1.5vw, 1.3rem); color: #5B4E42; }
+  .mlist__head h2 { margin: 10px 0 0; font-family: "Poppins EN Medium", "Pretendard Variable", Pretendard, sans-serif; font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; color: #1C1611; }
+  .mlist__note { margin: 22px 0 0; font-size: .86rem; color: #9A8C7C; }
+  .mtabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 44px; }
+  .mtabs button { font: inherit; font-size: 1rem; font-weight: 500; color: #fff; background: #4A413B; border: 0; padding: 12px 34px; border-radius: 999px; cursor: pointer; transition: background .25s, color .25s; }
+  .mtabs button:hover { background: #2F2925; }
+  .mtabs button.is-on { background: var(--gold); color: #2B231C; }
+  .mgrid { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 64px 32px; margin-top: 64px; }
+  .mitem { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; animation: mIn .5s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes mIn { from { opacity: 0; transform: translateY(14px); } }
+  .mitem__img { position: relative; display: block; aspect-ratio: 304 / 380; }
+  .mitem__img::before { content: ""; position: absolute; left: 0; width: 99.4%; top: 6.3%; aspect-ratio: 1; border-radius: 50%; background: #fff; }
+  .mitem__img img { position: absolute; left: 0; top: 30%; width: 100%; height: 69%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 10px 12px rgba(60,40,20,.12)); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .mitem__img.is-cup img { left: 6%; width: 88%; top: 34%; height: 56%; }
+  .mitem__img.is-full::before { display: none; }
+  .mitem__img.is-full img { top: 0; height: 100%; object-fit: fill; filter: none; }
+  .mitem:hover .mitem__img img { transform: translateY(-6px); }
+  .mitem__badge { position: absolute; right: 4%; bottom: 3%; z-index: 1; min-width: 54px; padding: 6px 12px; border-radius: 999px; font-size: .8rem; font-weight: 600; text-align: center; color: #fff; background: #3E6FB0; }
+  .mitem__badge.is-hot { background: #D2553C; }
+  .mitem__badge.is-both { background: #6B5A4B; }
+  .mitem__rec { position: absolute; left: 4%; top: 4%; z-index: 1; padding: 5px 11px; border-radius: 999px; font-size: .74rem; font-weight: 700; letter-spacing: .04em; color: #2B231C; background: var(--gold); }
+  .mitem__name { display: block; margin-top: 24px; font-size: clamp(1.05rem, calc(21 * var(--u)), 1.3rem); font-weight: 600; letter-spacing: -.02em; color: #1C1611; }
+  .mitem__en { display: block; margin-top: 12px; padding-top: 12px; border-top: 1px solid #DED3C3; font-size: .86rem; color: #8C7E6E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mitem__desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 12px; font-size: .9rem; line-height: 1.6; color: #6E6256; }
+  .mitem:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 6px; }
+  .mlist__help { margin: 56px 0 0; text-align: center; font-size: .9rem; color: #9A8C7C; }
+
+  /* nutrition popup: on PC it opens on top of the menu you clicked */
+  .nutri { position: absolute; z-index: 120; width: 300px; background: #fff; color: #2B231C; border: 1px solid #E4DCD0; box-shadow: 0 20px 44px rgba(40,28,16,.16); animation: nIn .3s cubic-bezier(.2,.7,.2,1); }
+  .nutri[hidden] { display: none; }
+  @keyframes nIn { from { opacity: 0; transform: translateY(10px); } }
+  .nutri__close { position: absolute; right: 14px; top: 14px; width: 36px; height: 36px; display: grid; place-items: center; border: 0; background: none; color: #1C1611; cursor: pointer; }
+  .nutri__close svg { width: 22px; height: 22px; }
+  .nutri__top { padding: 30px 28px 24px; }
+  .nutri__top strong { display: block; padding-right: 36px; font-size: 1.2rem; font-weight: 600; letter-spacing: -.02em; }
+  .nutri__top > span { display: block; margin-top: 6px; font-size: .8rem; color: #8C7E6E; }
+  .nutri__top hr { margin: 20px 0 18px; border: 0; border-top: 1px solid #E8E1D6; }
+  .nutri__size { margin: 0; font-size: .9rem; line-height: 1.8; white-space: pre-line; }
+  .nutri__desc { margin: 16px 0 0; font-size: .9rem; line-height: 1.65; color: #4A3F35; }
+  .nutri__allergy { margin: 16px 0 0; font-size: .8rem; color: #8C7E6E; }
+  .nutri__table { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; margin: 0; padding: 22px 28px 24px; background: #F4F1EC; font-size: .84rem; }
+  .nutri__table div { display: flex; gap: 6px; }
+  .nutri__table dt { color: #6E6256; } .nutri__table dd { margin: 0; color: #2B231C; font-weight: 500; }
+  .nutri-dim { position: fixed; inset: 0; z-index: 400; background: rgba(11,9,8,.5); }
+  .nutri-dim[hidden] { display: none; }
+
+  @media (max-width: 1024px) { .mgrid { grid-template-columns: repeat(3, 1fr); gap: 54px 26px; } }
+  @media (max-width: 768px) {
+    .mlist { padding-top: 70px; }
+    .mtabs { gap: 8px; margin-top: 32px; } .mtabs button { padding: 10px 18px; font-size: .92rem; }
+    .mgrid { grid-template-columns: repeat(2, 1fr); gap: 40px 16px; margin-top: 40px; }
+    .mitem__name { margin-top: 16px; font-size: 1rem; }
+    .mitem__en { font-size: .76rem; margin-top: 8px; padding-top: 8px; }
+    .mitem__desc { font-size: .82rem; }
+    .mitem__badge { min-width: 0; padding: 4px 9px; font-size: .7rem; }
+    .mitem__rec { padding: 4px 8px; font-size: .66rem; }
+    /* phones: the popup comes up from the bottom of the screen */
+    .nutri { position: fixed; z-index: 410; left: 0 !important; right: 0; top: auto !important; bottom: 0; width: auto; max-height: 86vh; overflow: auto; border: 0; border-radius: 18px 18px 0 0; padding-bottom: env(safe-area-inset-bottom); animation-name: nUp; }
+    @keyframes nUp { from { transform: translateY(40px); opacity: 0; } }
+    .nutri__top { padding: 28px 22px 20px; } .nutri__table { padding: 20px 22px 26px; }
+  }
+
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <a class="hd__logo" href="index.html" aria-label="GRAVITY COFFEE ROASTERS 홈"><svg viewBox="84 67 310 68" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="GRAVITY COFFEE ROASTERS">
+<defs>
+<g>
+<g id="h-glyph-0-0">
+<path d="M 21.53 -38.67 C 10.76 -38.67 2.03 -30.59 2.03 -19.17 C 2.03 -7.68 10.76 0.32 21.53 0.32 C 31.79 0.32 39.26 -7.18 40.42 -16.03 L 40.42 -20.92 L 19.39 -20.92 L 19.39 -15.92 L 33.71 -15.92 C 32.78 -9.5 28.45 -5.32 21.53 -5.32 C 13.95 -5.32 8.45 -10.76 8.45 -19.17 C 8.45 -27.57 13.95 -32.95 21.53 -32.95 C 26.09 -32.95 29.71 -31.03 31.75 -27.18 L 39.26 -27.18 C 36.35 -34.65 29.5 -38.67 21.53 -38.67 Z M 21.53 -38.67 "/>
+</g>
+<g id="h-glyph-0-1">
+<path d="M 24.39 -26.75 C 24.39 -22.95 22.18 -20.26 17.29 -20.26 L 10.37 -20.26 L 10.37 -33.06 L 17.29 -33.06 C 22.18 -33.06 24.39 -30.59 24.39 -26.75 Z M 4.12 -38.17 L 4.12 0 L 10.37 0 L 10.37 -15.26 L 15.15 -15.26 L 23.95 0 L 31.42 0 L 21.96 -15.81 C 28.39 -17.40 30.81 -22.25 30.81 -26.75 C 30.81 -32.95 26.35 -38.17 17.29 -38.17 Z M 4.12 -38.17 "/>
+</g>
+<g id="h-glyph-0-2">
+<path d="M 29.87 0 L 36.46 0 L 22.79 -38.21 L 15.54 -38.21 L 1.87 0 L 8.40 0 L 11.15 -7.79 L 27.12 -7.79 Z M 25.37 -12.90 L 12.90 -12.90 L 19.17 -30.64 Z M 25.37 -12.90 "/>
+</g>
+<g id="h-glyph-0-3">
+<path d="M 19.06 -6.42 L 7.75 -38.17 L 1.04 -38.17 L 15.43 0 L 22.68 0 L 37.01 -38.17 L 30.42 -38.17 Z M 19.06 -6.42 "/>
+</g>
+<g id="h-glyph-0-4">
+<path d="M 4.12 0 L 10.37 0 L 10.37 -38.17 L 4.12 -38.17 Z M 4.12 0 "/>
+</g>
+<g id="h-glyph-0-5">
+<path d="M 2.14 -33.06 L 12.35 -33.06 L 12.35 0 L 18.62 0 L 18.62 -33.06 L 28.78 -33.06 L 28.78 -38.17 L 2.14 -38.17 Z M 2.14 -33.06 "/>
+</g>
+<g id="h-glyph-0-6">
+<path d="M 13.51 -13.84 L 13.51 0 L 19.76 0 L 19.76 -13.84 L 32.40 -38.17 L 25.48 -38.17 L 16.64 -19.43 L 7.79 -38.17 L 0.82 -38.17 Z M 13.51 -13.84 "/>
+</g>
+<g id="h-glyph-1-0">
+<path d="M 0.59 -5.98 C 0.59 -2.40 3.21 0.10 6.65 0.10 C 9.31 0.10 11.46 -1.29 12.26 -3.76 L 9.51 -3.76 C 8.95 -2.59 7.92 -2.03 6.64 -2.03 C 4.54 -2.03 3.06 -3.57 3.06 -5.98 C 3.06 -8.42 4.54 -9.93 6.64 -9.93 C 7.92 -9.93 8.95 -9.37 9.51 -8.23 L 12.26 -8.23 C 11.46 -10.67 9.31 -12.09 6.65 -12.09 C 3.21 -12.09 0.59 -9.56 0.59 -5.98 Z M 0.59 -5.98 "/>
+</g>
+<g id="h-glyph-1-1">
+<path d="M 12.82 -6 C 12.82 -9.57 10.12 -12.10 6.71 -12.10 C 3.35 -12.10 0.59 -9.57 0.59 -6 C 0.59 -2.40 3.35 0.12 6.71 0.12 C 10.10 0.12 12.82 -2.40 12.82 -6 Z M 3.06 -6 C 3.06 -8.43 4.54 -9.95 6.71 -9.95 C 8.87 -9.95 10.37 -8.43 10.37 -6 C 10.37 -3.57 8.87 -2.01 6.71 -2.01 C 4.54 -2.01 3.06 -3.57 3.06 -6 Z M 3.06 -6 "/>
+</g>
+<g id="h-glyph-1-2">
+<path d="M 1.18 0 L 3.57 0 L 3.57 -5.04 L 7.39 -5.04 L 7.39 -6.95 L 3.57 -6.95 L 3.57 -10.01 L 8.56 -10.01 L 8.56 -11.93 L 1.18 -11.93 Z M 1.18 0 "/>
+</g>
+<g id="h-glyph-1-3">
+<path d="M 8.10 -11.95 L 1.18 -11.95 L 1.18 0 L 8.10 0 L 8.10 -1.95 L 3.57 -1.95 L 3.57 -5.10 L 7.59 -5.10 L 7.59 -7.01 L 3.57 -7.01 L 3.57 -10.01 L 8.10 -10.01 Z M 8.10 -11.95 "/>
+</g>
+<g id="h-glyph-1-4">
+</g>
+<g id="h-glyph-1-5">
+<path d="M 7.51 -8.23 C 7.51 -7.15 6.90 -6.45 5.57 -6.45 L 3.57 -6.45 L 3.57 -9.95 L 5.57 -9.95 C 6.90 -9.95 7.51 -9.29 7.51 -8.23 Z M 1.18 -11.93 L 1.18 0 L 3.57 0 L 3.57 -4.65 L 4.70 -4.65 L 7.34 0 L 10.10 0 L 7.25 -4.84 C 9.17 -5.35 9.96 -6.82 9.96 -8.28 C 9.96 -10.28 8.53 -11.93 5.65 -11.93 Z M 1.18 -11.93 "/>
+</g>
+<g id="h-glyph-1-6">
+<path d="M 9.29 0 L 11.82 0 L 7.53 -11.95 L 4.73 -11.95 L 0.43 0 L 2.95 0 L 3.75 -2.28 L 8.5 -2.28 Z M 7.85 -4.18 L 4.39 -4.18 L 6.12 -9.18 Z M 7.85 -4.18 "/>
+</g>
+<g id="h-glyph-1-7">
+<path d="M 9.53 -3.45 C 9.53 -7.67 3.40 -6.32 3.40 -8.71 C 3.40 -9.70 4.10 -10.15 5.04 -10.12 C 6.07 -10.10 6.70 -9.5 6.76 -8.70 L 9.39 -8.70 C 9.23 -10.85 7.56 -12.10 5.10 -12.10 C 2.65 -12.10 0.90 -10.81 0.90 -8.65 C 0.89 -4.32 7.04 -5.89 7.04 -3.29 C 7.04 -2.45 6.37 -1.84 5.25 -1.84 C 4.14 -1.84 3.5 -2.48 3.43 -3.43 L 0.87 -3.43 C 0.90 -1.18 2.82 0.12 5.29 0.12 C 8.03 0.12 9.53 -1.57 9.53 -3.45 Z M 9.53 -3.45 "/>
+</g>
+<g id="h-glyph-1-8">
+<path d="M 0.54 -10.01 L 3.73 -10.01 L 3.73 0 L 6.12 0 L 6.12 -10.01 L 9.31 -10.01 L 9.31 -11.93 L 0.54 -11.93 Z M 0.54 -10.01 "/>
+</g>
+</g>
+</defs>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#h-glyph-0-0" x="84.43" y="107.13"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#h-glyph-0-1" x="142.26" y="107.13"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#h-glyph-0-2" x="186.86" y="107.13"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#h-glyph-0-3" x="232.83" y="107.13"/>
+<use xlink:href="#h-glyph-0-4" x="286.32" y="107.13"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#h-glyph-0-5" x="316.20" y="107.13"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#h-glyph-0-6" x="359.26" y="107.13"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#h-glyph-1-0" x="142.74" y="133.32"/>
+<use xlink:href="#h-glyph-1-1" x="158.62" y="133.32"/>
+<use xlink:href="#h-glyph-1-2" x="174.79" y="133.32"/>
+<use xlink:href="#h-glyph-1-2" x="186.60" y="133.32"/>
+<use xlink:href="#h-glyph-1-3" x="198.41" y="133.32"/>
+<use xlink:href="#h-glyph-1-3" x="210.26" y="133.32"/>
+<use xlink:href="#h-glyph-1-4" x="222.10" y="133.32"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#h-glyph-1-5" x="228.92" y="133.32"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#h-glyph-1-1" x="242.28" y="133.32"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#h-glyph-1-6" x="257.77" y="133.32"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#h-glyph-1-7" x="272.42" y="133.32"/>
+<use xlink:href="#h-glyph-1-8" x="285.59" y="133.32"/>
+<use xlink:href="#h-glyph-1-3" x="298.20" y="133.32"/>
+<use xlink:href="#h-glyph-1-5" x="310.05" y="133.32"/>
+<use xlink:href="#h-glyph-1-7" x="323.76" y="133.32"/>
+</g>
+</svg></a>
+  <nav class="hd__nav" aria-label="주요 메뉴">
+    <a href="menu.html" aria-current="page">메뉴</a><a href="roasting.html">로스팅</a><a href="stores.html">가맹점</a><a href="index.html#franchise">창업문의</a>
+  </nav>
+  <div class="hd__icons">
+    <a class="hd__icon" href="stores.html" aria-label="가맹점 찾기"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg></a>
+    <button class="hd__icon" id="burger" type="button" aria-label="메뉴 열기" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="전체 메뉴" aria-hidden="true">
+  <div class="drawer__top">
+    <a class="drawer__logo" href="index.html" aria-label="GRAVITY COFFEE ROASTERS"><svg viewBox="84 67 310 68" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g fill="currentColor"><use xlink:href="#h-glyph-0-0" x="84.43" y="107.13"/><use xlink:href="#h-glyph-0-1" x="142.26" y="107.13"/><use xlink:href="#h-glyph-0-2" x="186.86" y="107.13"/><use xlink:href="#h-glyph-0-3" x="232.83" y="107.13"/><use xlink:href="#h-glyph-0-4" x="286.32" y="107.13"/><use xlink:href="#h-glyph-0-5" x="316.20" y="107.13"/><use xlink:href="#h-glyph-0-6" x="359.26" y="107.13"/></g></svg></a>
+    <button class="drawer__close" id="drawerClose" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+  </div>
+  <nav class="drawer__nav" aria-label="전체 메뉴">
+    <button type="button" aria-expanded="false" data-sub="dsub-menu">메뉴</button>
+    <div class="drawer__sub" id="dsub-menu"><div><a href="menu.html#all">전체 메뉴</a><a href="menu.html#coffee">커피</a><a href="menu.html#dessert">디저트</a></div></div>
+    <a href="roasting.html">로스팅</a>
+    <a href="index.html#beans">원두 구매</a>
+    <a href="stores.html">가맹점</a>
+    <a href="index.html#franchise">창업문의</a>
+  </nav>
+  <a class="drawer__pill" href="index.html#franchise"><i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 2l5 5-5 5"/></svg></i>창업 문의하기</a>
+  <p class="drawer__meta">가까운 그래비티를 찾아보세요</p>
+  <div class="drawer__chips">
+    <a href="https://map.naver.com/p/search/%EA%B7%B8%EB%9E%98%EB%B9%84%ED%8B%B0%20%EC%BB%A4%ED%94%BC" target="_blank" rel="noopener" aria-label="네이버 지도에서 매장 찾기"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg></a>
+    <a href="stores.html">가맹점</a>
+    <a href="index.html#beans">원두</a>
+  </div>
+  <div class="drawer__beans" aria-hidden="true">
+    <img src="assets/img/bean_overlay.webp" alt="" style="left:-18px;bottom:-14px;transform:rotate(-24deg)">
+    <img src="assets/img/bean_overlay.webp" alt="" style="left:34%;bottom:26px;width:58px;transform:rotate(38deg)">
+    <img src="assets/img/bean_overlay.webp" alt="" style="right:-10px;bottom:4px;width:88px;transform:rotate(-62deg)">
+  </div>
+</div>
+
+<main>
+<section class="hero">
+  <img class="poster" src="assets/img/s3.webp" alt="">
+  <div class="wrap hero__in reveal">
+    <h1>매일 볶은 원두로,<br>오늘의 <em>한 잔</em>을 만듭니다.</h1>
+  </div>
+  <a class="scrolldown" href="#list">SCROLL<i></i></a>
+</section>
+
+<section class="mlist" id="list">
+  <div class="wrap">
+    <div class="mlist__head reveal">
+      <p class="mlist__kicker">그래비티가 정성껏 준비한 메뉴</p>
+      <h2>GRAVITY MENU</h2>
+      <p class="mlist__note">※ 메뉴 이미지는 연출컷으로 실제와 다를 수 있습니다.</p>
+    </div>
+    <div class="mtabs reveal" role="tablist" aria-label="메뉴 분류">
+      <button type="button" role="tab" class="is-on" aria-selected="true" data-cat="all">전체</button>
+      <button type="button" role="tab" aria-selected="false" data-cat="rec">추천메뉴</button>
+      <button type="button" role="tab" aria-selected="false" data-cat="coffee">커피</button>
+      <button type="button" role="tab" aria-selected="false" data-cat="dessert">디저트</button>
+    </div>
+    <div class="mgrid" id="mgrid" role="tabpanel"></div>
+    <p class="mlist__help">메뉴를 누르면 영양정보를 볼 수 있어요.</p>
+  </div>
+</section>
+
+<section class="take">
+  <div class="wrap take__in">
+    <div class="reveal">
+      <span class="eyebrow">VISIT GRAVITY</span>
+      <h2>오늘의 한 잔,<br><em>가까운 그래비티</em>에서 만나보세요.</h2>
+      <p>매장마다 직접 로스팅한 원두로 커피를 내리고,<br>매일 아침 디저트를 준비합니다.</p>
+      <div class="take__btns">
+        <a class="btn btn--fill" href="stores.html">가맹점 보기</a>
+        <a class="btn btn--line" href="roasting.html">로스팅 이야기</a>
+      </div>
+    </div>
+    <img class="reveal" src="assets/img/m5_cup2.webp" alt="그래비티 카페라떼" loading="lazy">
+  </div>
+</section>
+</main>
+
+<!-- 영양정보 팝업 -->
+<div class="nutri" id="nutri" role="dialog" aria-modal="false" aria-labelledby="nutriName" hidden>
+  <button class="nutri__close" type="button" id="nutriClose" aria-label="영양정보 닫기"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
+  <div class="nutri__top">
+    <strong id="nutriName"></strong>
+    <span id="nutriEn"></span>
+    <hr>
+    <p class="nutri__size" id="nutriSize"></p>
+    <p class="nutri__desc" id="nutriDesc"></p>
+    <p class="nutri__allergy" id="nutriAllergy"></p>
+  </div>
+  <dl class="nutri__table" id="nutriTable"></dl>
+</div>
+<div class="nutri-dim" id="nutriDim" hidden></div>
+
+<footer class="ft">
+  <!-- 0 으로 채운 값과 링크(#)는 실제 정보로 바꿔 주세요 -->
+  <nav class="ft__sns" aria-label="연락처와 SNS">
+    <a href="tel:" aria-label="가맹문의 전화"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
+    <a href="#" aria-label="인스타그램"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="#" aria-label="블로그"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h2.6v6.3A4.8 4.8 0 0 1 11 8c2.9 0 5 2.4 5 5.9S13.9 20 11 20a4.6 4.6 0 0 1-3.6-1.6V19.8H5zm5.5 7.3c-1.7 0-3 1.5-3 3.6s1.3 3.6 3 3.6 2.9-1.5 2.9-3.6-1.2-3.6-2.9-3.6zM18.6 3h2v16.8h-2z"/></svg></a>
+    <a href="#" aria-label="유튜브"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+  </nav>
+  <div class="ft__info">
+    <span><b>상호</b>그래비티 커피 로스터스</span>
+    <span><b>대표</b>홍길동</span>
+    <span><b>주소</b>충남 천안시 동남구 통정2길 6-29</span>
+    <span><b>대표전화</b>000-0000-0000</span>
+    <span><b>가맹문의</b>000-0000-0000</span>
+    <span><b>사업자등록번호</b>000-00-00000</span>
+    <span><b>통신판매업신고번호</b>제0000-충남천안-0000호</span>
+    <span><b>개인정보관리책임자</b>홍길동</span>
+  </div>
+  <nav class="ft__links" aria-label="약관">
+    <a href="#">이용약관</a><a href="#">개인정보처리방침</a><a href="index.html#franchise">문의하기</a>
+  </nav>
+  <p class="ft__copy">Copyright © GRAVITY COFFEE ROASTERS. All Rights Reserved</p>
+</footer>
+
+<script>
+/* ===== 메뉴 목록 =====
+   영양정보 숫자는 자리만 잡아 둔 예시 값이에요. 실제 값으로 바꿔 주세요.
+   cat: coffee / dessert,  rec: true 면 '추천메뉴' 탭에도 나와요.
+   temp: ICE / HOT / ICE·HOT,  img 종류: full = 원 배경이 들어 있는 사진, cup = 잔 사진, 그 외 = 디저트 사진 */
+var MENU = [
+  { cat:'coffee', rec:true,  name:'아인 슈페너', en:'Einspänner', img:'c01.png', kind:'full', temp:'ICE',
+    desc:'진한 커피 위에 달콤하고 부드러운 크림을 듬뿍 올렸어요.', size:'473ml', kcal:'185.0', sat:'7.8g', sugar:'14.2g', na:'48.0mg', pro:'2.6g', caf:'150.0mg', allergy:'우유' },
+  { cat:'coffee', rec:true,  name:'히말라야 슈페너', en:'Himalaya Spänner', img:'c06.png', kind:'full', temp:'ICE',
+    desc:'더치커피 베이스에 달콤한 크림이 더해진 그래비티 시그니처 음료.', size:'473ml', kcal:'210.0', sat:'8.4g', sugar:'17.5g', na:'62.0mg', pro:'3.1g', caf:'165.0mg', allergy:'우유' },
+  { cat:'coffee', rec:false, name:'아메리카노', en:'Americano', img:'m5_cup1.webp', kind:'cup', temp:'ICE·HOT',
+    desc:'에스프레소에 물을 더해 원두 본연의 향을 깔끔하게 즐기는 커피.', size:'473ml', kcal:'10.0', sat:'0.0g', sugar:'0.0g', na:'5.0mg', pro:'0.6g', caf:'150.0mg', allergy:'없음' },
+  { cat:'coffee', rec:false, name:'카페라떼', en:'Caffè Latte', img:'m5_cup2.webp', kind:'cup', temp:'ICE·HOT',
+    desc:'고소한 우유와 에스프레소가 부드럽게 어우러진 라떼.', size:'473ml', kcal:'180.0', sat:'6.2g', sugar:'12.0g', na:'120.0mg', pro:'9.0g', caf:'150.0mg', allergy:'우유' },
+  { cat:'coffee', rec:false, name:'연유크림라떼', en:'Condensed Milk Cream Latte', img:'c02.png', kind:'full', temp:'ICE',
+    desc:'달콤한 연유와 고소한 우유, 부드러운 크림의 조화.', size:'473ml', kcal:'265.0', sat:'9.1g', sugar:'28.4g', na:'135.0mg', pro:'8.2g', caf:'150.0mg', allergy:'우유' },
+  { cat:'coffee', rec:false, name:'콜드브루', en:'Cold Brew', img:'c04.png', kind:'full', temp:'ICE',
+    desc:'차가운 물로 오랜 시간 천천히 내려 깔끔하고 부드러운 맛.', size:'473ml', kcal:'8.0', sat:'0.0g', sugar:'0.0g', na:'6.0mg', pro:'0.5g', caf:'190.0mg', allergy:'없음' },
+  { cat:'coffee', rec:false, name:'민트초코 라떼', en:'Mint Chocolate Latte', img:'c03.png', kind:'full', temp:'ICE',
+    desc:'상쾌한 민트와 진한 초콜릿이 어우러진 시원한 한 잔.', size:'473ml', kcal:'320.0', sat:'10.5g', sugar:'38.0g', na:'150.0mg', pro:'7.4g', caf:'10.0mg', allergy:'우유, 대두' },
+  { cat:'coffee', rec:true,  name:'딸기라떼', en:'Strawberry Latte', img:'c05.png', kind:'full', temp:'ICE',
+    desc:'직접 만든 수제 딸기청에 우유를 더한 수제 딸기라떼.', size:'473ml', kcal:'290.0', sat:'5.6g', sugar:'42.0g', na:'110.0mg', pro:'7.0g', caf:'0.0mg', allergy:'우유' },
+  { cat:'dessert', rec:true,  name:'바스크 치즈케이크', en:'Basque Cheesecake', img:'d_chee.webp', temp:'',
+    desc:'겉은 진하게 그을리고 속은 꾸덕하고 촉촉한 치즈케이크.', size:'1조각 (110g)', kcal:'380.0', sat:'16.0g', sugar:'22.0g', na:'260.0mg', pro:'7.5g', caf:'0.0mg', allergy:'우유, 계란, 밀' },
+  { cat:'dessert', rec:false, name:'당근 케이크', en:'Carrot Cake', img:'d_carrot.webp', temp:'',
+    desc:'촉촉한 당근 시트와 크림치즈 프로스팅.', size:'1조각 (120g)', kcal:'410.0', sat:'9.5g', sugar:'31.0g', na:'290.0mg', pro:'5.0g', caf:'0.0mg', allergy:'우유, 계란, 밀, 호두' },
+  { cat:'dessert', rec:false, name:'딸기 생크림 케이크', en:'Strawberry Cream Cake', img:'d_straw.webp', temp:'',
+    desc:'생딸기를 듬뿍 올린 가벼운 생크림 케이크.', size:'1조각 (115g)', kcal:'330.0', sat:'12.0g', sugar:'26.0g', na:'120.0mg', pro:'4.6g', caf:'0.0mg', allergy:'우유, 계란, 밀' },
+  { cat:'dessert', rec:false, name:'초콜릿 케이크', en:'Chocolate Cake', img:'d_choc.webp', temp:'',
+    desc:'진한 초콜릿 크림을 겹겹이 쌓은 케이크.', size:'1조각 (115g)', kcal:'420.0', sat:'15.0g', sugar:'33.0g', na:'180.0mg', pro:'5.4g', caf:'12.0mg', allergy:'우유, 계란, 밀, 대두' },
+  { cat:'dessert', rec:false, name:'생크림 롤', en:'Fresh Cream Roll', img:'d_roll.webp', temp:'',
+    desc:'폭신한 시트에 우유 생크림을 가득 말아낸 롤케이크.', size:'1조각 (90g)', kcal:'280.0', sat:'10.0g', sugar:'19.0g', na:'95.0mg', pro:'4.2g', caf:'0.0mg', allergy:'우유, 계란, 밀' },
+  { cat:'dessert', rec:false, name:'티라미수', en:'Tiramisu', img:'d_ti.webp', temp:'',
+    desc:'에스프레소를 머금은 시트와 마스카포네 크림의 조화.', size:'1조각 (110g)', kcal:'360.0', sat:'14.0g', sugar:'24.0g', na:'110.0mg', pro:'5.8g', caf:'25.0mg', allergy:'우유, 계란, 밀' }
+];
+
+(function () {
+  var hd = document.getElementById('hd');
+  function onScroll() { hd.classList.toggle('is-solid', scrollY > 40); }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  /* mobile drawer (same as main page) */
+  var drawer = document.getElementById('drawer'), burger = document.getElementById('burger'), closeBtn = document.getElementById('drawerClose');
+  function setDrawer(open) {
+    drawer.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', !open);
+    burger.setAttribute('aria-expanded', open);
+    document.body.classList.toggle('drawer-open', open);
+    if (open) closeBtn.focus(); else burger.focus({ preventScroll: true });
+  }
+  burger.addEventListener('click', function () { setDrawer(true); });
+  closeBtn.addEventListener('click', function () { setDrawer(false); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('is-open')) setDrawer(false); });
+  drawer.querySelectorAll('[data-sub]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open); document.getElementById(b.dataset.sub).classList.toggle('is-open', open);
+    });
+  });
+
+  drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { if (drawer.classList.contains('is-open')) setDrawer(false); }); });
+
+  /* ===== menu list + tabs ===== */
+  var grid = document.getElementById('mgrid'), pop = document.getElementById('nutri'), dim = document.getElementById('nutriDim');
+  var tabs = document.querySelectorAll('.mtabs button'), cur = null;
+  var phone = matchMedia('(max-width: 768px)');
+  grid.appendChild(pop);
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function render(cat) {
+    closePop(false);
+    grid.querySelectorAll('.mitem').forEach(function (n) { n.remove(); });
+    MENU.forEach(function (m, i) {
+      if (cat === 'rec' ? !m.rec : (cat !== 'all' && m.cat !== cat)) return;
+      var b = el('button', 'mitem'); b.type = 'button'; b.dataset.i = i;
+      b.setAttribute('aria-haspopup', 'dialog');
+      var box = el('span', 'mitem__img' + (m.kind ? ' is-' + m.kind : ''));
+      var img = el('img'); img.src = 'assets/img/' + m.img; img.alt = ''; img.loading = 'lazy'; box.appendChild(img);
+      if (m.rec && cat !== 'rec') box.appendChild(el('span', 'mitem__rec', 'BEST'));
+      if (m.temp) box.appendChild(el('span', 'mitem__badge' + (m.temp === 'HOT' ? ' is-hot' : m.temp === 'ICE' ? '' : ' is-both'), m.temp));
+      b.appendChild(box);
+      b.appendChild(el('span', 'mitem__name', m.name));
+      b.appendChild(el('span', 'mitem__en', m.en));
+      b.appendChild(el('span', 'mitem__desc', m.desc));
+      b.addEventListener('click', function () { openPop(b); });
+      grid.insertBefore(b, pop);
+    });
+  }
+  function openPop(btn) {
+    if (cur === btn) { closePop(true); return; }
+    var m = MENU[btn.dataset.i];
+    document.getElementById('nutriName').textContent = m.name;
+    document.getElementById('nutriEn').textContent = m.en;
+    document.getElementById('nutriSize').textContent = (m.cat === 'dessert' ? '제공량 : ' : '컵 용량 : ') + m.size + '\n1회 제공량 ' + m.kcal + 'kcal';
+    document.getElementById('nutriDesc').textContent = m.desc;
+    document.getElementById('nutriAllergy').textContent = '알레르기 성분 : ' + m.allergy;
+    var t = document.getElementById('nutriTable'); t.textContent = '';
+    [['포화지방', m.sat], ['당류', m.sugar], ['나트륨', m.na], ['단백질', m.pro], ['카페인', m.caf]].forEach(function (r) {
+      var d = el('div'); d.appendChild(el('dt', null, r[0])); d.appendChild(el('dd', null, r[1])); t.appendChild(d);
+    });
+    if (cur) cur.setAttribute('aria-expanded', 'false');
+    cur = btn; btn.setAttribute('aria-expanded', 'true');
+    pop.hidden = false;
+    pop.style.animation = 'none'; void pop.offsetWidth; pop.style.animation = '';
+    if (phone.matches) { dim.hidden = false; document.body.classList.add('drawer-open'); }
+    else {
+      /* PC: sits on top of the clicked menu, kept inside the list */
+      var w = Math.max(btn.offsetWidth, 280), left = btn.offsetLeft - (w - btn.offsetWidth) / 2;
+      left = Math.max(0, Math.min(left, grid.clientWidth - w));
+      pop.style.width = w + 'px'; pop.style.left = left + 'px'; pop.style.top = (btn.offsetTop - 10) + 'px';
+    }
+    document.getElementById('nutriClose').focus({ preventScroll: true });
+  }
+  function closePop(focusBack) {
+    if (!cur) return;
+    pop.hidden = true; dim.hidden = true; document.body.classList.remove('drawer-open');
+    cur.setAttribute('aria-expanded', 'false');
+    if (focusBack) cur.focus({ preventScroll: true });
+    cur = null;
+  }
+  document.getElementById('nutriClose').addEventListener('click', function () { closePop(true); });
+  dim.addEventListener('click', function () { closePop(true); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(true); });
+  document.addEventListener('click', function (e) { if (cur && !pop.contains(e.target) && !e.target.closest('.mitem')) closePop(false); });
+  addEventListener('resize', function () { closePop(false); });
+  function select(cat) {
+    tabs.forEach(function (t) { var on = t.dataset.cat === cat; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on); });
+    render(cat);
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { select(t.dataset.cat); }); });
+  /* menu.html#coffee, #dessert, #rec opens that tab */
+  var start = (location.hash || '').slice(1);
+  select(['rec', 'coffee', 'dessert'].indexOf(start) > -1 ? start : 'all');
+  addEventListener('hashchange', function () { var h = location.hash.slice(1); if (['all', 'rec', 'coffee', 'dessert'].indexOf(h) > -1) { select(h); document.getElementById('list').scrollIntoView(); } });
+
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
+</html>
