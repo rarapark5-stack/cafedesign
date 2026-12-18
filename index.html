@@ -174,20 +174,21 @@
 
   /* mobile final scene: coffee & cake as separate layers */
   #m5 { position: fixed; inset: 0; z-index: 22; pointer-events: none; opacity: 0; display: none; overflow: hidden; }
-  #m5 .m5__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
-  .m5g { position: absolute; left: 0; top: 0; width: 900px; height: 620px; transform-origin: 0 0; }
-  .m5l { position: absolute; will-change: transform, opacity; }
-  .m5l img { position: absolute; left: 0; top: 0; max-width: none; transition: opacity 1.1s ease-in-out; }
-  .m5l img:not(.is-on) { opacity: 0; }
-  .m5cake { left: 0; top: 0; width: 600px; height: 450px; transform-origin: 0 0; }
+  /* the whole scene is drawn in the film's own pixels (1280x720), placed exactly like the video on a phone,
+     so the first frame of this scene is the last frame of the film: same picture, same cup, same spot */
+  .m5g { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; will-change: transform; }
+  .m5g img { position: absolute; max-width: none; }
+  .m5__bg { left: 0; top: 0; width: 1280px; height: 720px; }
+  .m5l { position: absolute; left: 0; top: 0; will-change: transform; }
+  /* cup: cut out of the film frame itself (m5_filmcup), so nothing changes when the film hands over */
+  .m5cup img { left: 591px; top: 305px; width: 310px; height: 248px; opacity: 0; transition: opacity 0s 1.1s; }
+  .m5cup img.c2 { top: 306px; width: 309px; height: 239px; }
+  .m5cup img.is-on { opacity: 1; z-index: 1; transition: opacity 1.1s ease-in-out; }   /* the new drink comes in over the old one, never see-through */
+  /* cake: sits up-right, its slate tucked behind the cup. Swaps slide sideways like the menu row (no fading) */
+  .m5cake { width: 600px; height: 450px; transform-origin: 0 0; }
+  .m5cake::before { content: ""; position: absolute; left: 8%; right: -2%; top: 62%; height: 46%; border-radius: 50%; background: radial-gradient(closest-side, rgba(70,50,30,.32), transparent); }
+  .m5cake img { left: 0; top: 0; transform: translateX(1400px); transition: none; }
   .m5cake img.k1 { top: 18px; } .m5cake img.k2 { top: 9px; }
-  .m5cup { left: 0; top: 0; width: 470px; height: 370px; transform-origin: 0 0; }
-  .m5cake::before, .m5cup::before { content: ""; position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(70,50,30,.32), transparent); }
-  .m5cake::before { left: 8%; right: -2%; top: 62%; height: 46%; }
-  .m5cup::before { left: -4%; right: -4%; top: 74%; height: 36%; }
-  /* cake swap: no fading. Like the menu row, the old cake slides off to the left (behind the cup)
-     while the next one slides in from off-screen right, both at the same speed. */
-  .m5cake img, .m5cake img:not(.is-on) { opacity: 1; transform: translateX(1400px); transition: none; }
   .m5cake img.is-on { transform: none; transition: transform 1.2s cubic-bezier(.65,0,.35,1); }
   .m5cake img.is-out { transform: translateX(-1400px); transition: transform 1.2s cubic-bezier(.65,0,.35,1); }
 
@@ -503,10 +504,10 @@
 </div>
 <img id="beanfull" src="assets/img/bean_full.webp" alt="" aria-hidden="true">
 <div id="m5" aria-hidden="true">
-  <img class="m5__bg" src="assets/img/m5_bg.webp" alt="">
   <div class="m5g" id="m5g">
+    <img class="m5__bg" src="assets/img/m5_film.webp" width="1280" height="720" alt="">
     <div class="m5l m5cake" id="m5cake"><img class="k1 is-on" src="assets/img/m5_cake1.webp" width="599" height="427" alt=""><img class="k2" src="assets/img/m5_cake2.webp" width="598" height="436" alt=""><img class="k3" src="assets/img/m5_cake3.webp" width="598" height="445" alt=""></div>
-    <div class="m5l m5cup" id="m5cup"><img class="is-on" src="assets/img/m5_cup1.webp" width="468" height="360" alt=""><img src="assets/img/m5_cup2.webp" width="469" height="363" alt=""><img src="assets/img/m5_cup3.webp" width="469" height="367" alt=""></div>
+    <div class="m5l m5cup" id="m5cup"><img class="is-on" src="assets/img/m5_filmcup.webp" alt=""><img class="c2" src="assets/img/m5_cup2.webp" alt=""><img src="assets/img/m5_filmcup.webp" alt=""></div>
   </div>
 </div>
 
@@ -702,45 +703,47 @@
     Array.prototype.forEach.call(m5cake.children, function (im, j) {
       var was = im.classList.contains('is-on');
       im.classList.toggle('is-on', j === i);
-      im.classList.toggle('is-out', was && j !== i);   /* fade in place, then reset off-stage right once invisible */
+      im.classList.toggle('is-out', was && j !== i);   /* slides out left; once off-stage it waits on the right again */
     });
   }
-  /* final pose (screen px): a big cup bleeding off the bottom-left, the cake smaller and tucked behind on the right.
-     u = 1 on a 375px-wide phone; the pair is pinned to the bottom and never rises above the button. */
-  var P = null, lastE = 0;
+  /* The scene uses film pixels. It starts exactly where the film stops (same picture, same cup, same spot).
+     Then, while the copy appears, the "camera" pushes in a little and pans right: the cup, the table and the slate
+     all move together, so the cup drifts down-left without any jump, and the cake slides in onto the slate behind it. */
+  var P = null, lastE = 0, lastZ = 0;
+  var CUP = { x: 591, y: 305, w: 310, h: 248 };
   function m5layout() {
     if (!mqM5.matches) return;
-    var vw = innerWidth, vh = innerHeight, anchor = vh - 10;
-    var floor = Math.max(c5.getBoundingClientRect().bottom, cta.querySelector('.btn').getBoundingClientRect().bottom) + 8;
-    /* diagonal: a smaller cake up-right, a big cup down-left (cup 380u wide, cake top 120u above the cup rim) */
-    var uw = vw / 375 * 1.05, u = Math.min(uw, (anchor - floor) / 412);
-    var sCup = 380 * u / 468, sCake = sCup * 0.55;
-    var cupY = anchor - 360 * sCup;
-    /* short screens (e.g. iPhone SE) shrink the pair; keep its centre (181u) where it sits on a full-size phone */
-    var dx = (uw - u) * 181;
-    /* where the cup sits in the last film frame (video 1280x720: cup image top-left 590,310, scale .67),
-       with the film's own crop on phones: object-fit cover, object-position 60% 50% */
+    var vw = innerWidth, vh = innerHeight;
     var k = Math.max(vw / 1280, vh / 720), vl = (vw - 1280 * k) * 0.6, vt = (vh - 720 * k) * 0.5;
-    P = { u: u, vw: vw,
-          film: { x: vl + 590 * k, y: vt + 310 * k, s: 0.67 * k },
-          cup: { x: dx - 40 * u, y: cupY, s: sCup },
-          cake: { x: dx + 175 * u - 90 * sCake, y: cupY - 120 * u - 18 * sCake, s: sCake } };
-    m5pose(lastE);
+    var btn = cta.querySelector('.btn');
+    var floor = Math.max(c5.getBoundingClientRect().bottom, btn.getBoundingClientRect().bottom) + 10;
+    var Z = Math.min(1.4, Math.max(1.15, floor / (vt + CUP.y * k)));
+    var K2 = k * Z, ty2 = Z * vt;
+    var tx2 = 0.42 * vw - (CUP.x + CUP.w / 2) * K2;               /* cup centre ends at 42% of the width */
+    tx2 = Math.min(0, Math.max(vw - 1280 * K2, tx2));              /* the picture always covers the screen */
+    /* cake (600x450 box): right side, bleeding off the edge, its slate tucked behind the cup's rim, kept under the copy */
+    var cupTop = ty2 + CUP.y * K2, bottom = cupTop + 0.32 * CUP.h * K2;
+    var W = 0.66 * vw, top = Math.max(bottom - W * 0.75, sub.getBoundingClientRect().bottom + 8);
+    W = Math.min(W, (bottom - top) / 0.75);
+    var sx = vw * 1.14 - W;
+    P = { vw: vw, a: { x: vl, y: vt, k: k }, b: { x: tx2, y: ty2, k: K2 },
+          cake: { x: (sx - tx2) / K2, y: (bottom - W * 0.75 - ty2) / K2, s: W / 600 / K2 } };
+    m5pose(lastE, lastZ);
   }
-  function tf(o, dx, dy, ds) { return 'translate(' + (o.x + dx).toFixed(1) + 'px,' + (o.y + dy).toFixed(1) + 'px) scale(' + (o.s * ds).toFixed(4) + ')'; }
-  function m5pose(e) {
-    if (!P) return; var u = P.u, r = 1 - e;
-    /* the cup glides from its spot in the film to its final spot while the cake slides in from off-screen right (no fading) */
-    var f = P.film, c = P.cup;
-    m5cake.style.opacity = 1;
-    m5cake.style.transform = tf(P.cake, (P.vw - P.cake.x + 20) * r, 0, 1);
-    m5cup.style.transform = 'translate(' + (f.x + (c.x - f.x) * e).toFixed(1) + 'px,' + (f.y + (c.y - f.y) * e).toFixed(1) + 'px) scale(' + (f.s + (c.s - f.s) * e).toFixed(4) + ')';
+  function m5pose(e, zp) {
+    if (!P) return;
+    var a = P.a, b = P.b, x = a.x + (b.x - a.x) * zp, y = a.y + (b.y - a.y) * zp, K = a.k + (b.k - a.k) * zp;
+    m5g.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + K.toFixed(5) + ')';
+    /* the cake slides in from just off-screen right */
+    var off = (1 - e) * ((P.vw - x) / K - P.cake.x + 20);
+    m5cake.style.transform = 'translate(' + (P.cake.x + off).toFixed(1) + 'px,' + P.cake.y.toFixed(1) + 'px) scale(' + P.cake.s.toFixed(4) + ')';
   }
   function m5update(y, p5) {
     if (!mqM5.matches) return;
-    m5.style.opacity = sm((y - (B.hold5[0] - 0.1)) / 0.16).toFixed(3);
+    m5.style.opacity = y >= B.hold5[0] - 0.04 ? 1 : 0;   /* same picture as the film's last frame, so it simply takes over */
     lastE = sm((p5 - 0.28) / 0.34);
-    m5pose(lastE);
+    lastZ = sm((p5 - 0.04) / 0.5);
+    m5pose(lastE, lastZ);
   }
 
   var ticking = false;
