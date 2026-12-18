@@ -105,9 +105,20 @@
   .pillar h3 { margin: 22px 0 0; font-size: 1.3rem; letter-spacing: -.02em; }
   .pillar p { margin: 12px 0 0; font-size: .96rem; line-height: 1.75; color: #6E6256; }
 
+  /* process */
+  .process { padding: clamp(100px, 15vh, 170px) 0; background: var(--dark); }
   .sec-title { text-align: center; }
   .sec-title h2 { margin: 14px 0 0; font-size: clamp(2rem, 3.4vw, 3.2rem); letter-spacing: -.03em; font-weight: 700; }
   .sec-title p { margin: 18px auto 0; max-width: 560px; color: var(--muted); line-height: 1.75; }
+  .steps { margin-top: clamp(60px, 9vh, 100px); display: grid; gap: clamp(70px, 11vh, 130px); }
+  .step { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(36px, 6vw, 90px); align-items: center; }
+  .step:nth-child(even) .step__media { order: 2; }
+  .step__media { position: relative; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: #1a1411; }
+  .step__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+  .step.is-in .step__media img { transform: scale(1.04); }
+  .step__num { font-family: "Poppins EN Medium", "Pretendard Variable", Pretendard, sans-serif; font-size: clamp(3.6rem, 6vw, 5.6rem); font-weight: 600; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(245,150,47,.75); letter-spacing: -.02em; }
+  .step h3 { margin: 22px 0 0; font-size: clamp(1.6rem, 2.4vw, 2.3rem); letter-spacing: -.03em; }
+  .step p { margin: 18px 0 0; line-height: 1.85; color: #CFC5B8; max-width: 460px; }
 
   /* roast levels */
   .levels { background: var(--beige); color: var(--ink); padding: clamp(100px, 15vh, 170px) 0; }
@@ -162,10 +173,13 @@
     .hero { padding-top: 62px; } .scrolldown { display: none; }
     .philo__head { grid-template-columns: 1fr; }
     .pillars, .lv__cols { grid-template-columns: 1fr; }
+    .step { grid-template-columns: 1fr; gap: 26px; }
+    .step:nth-child(even) .step__media { order: 0; }
     .take__in { grid-template-columns: 1fr; }
     .take img { margin: 10px auto 0; width: 82%; }
   }
   @media (max-width: 768px) {
+    .hero { height: 450px; } /* phones: top area 100px shorter */
     .hero h1 { font-size: 1.9rem; } /* same as the main page's section titles on phones */
     .ft { text-align: left; padding-left: 24px; padding-right: 24px; }
     .ft__sns, .ft__info, .ft__links { justify-content: flex-start; }
@@ -348,6 +362,50 @@
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 5"/></svg>
         <h3>신선한 원두</h3>
         <p>필요한 만큼만 볶아 가장 맛있는 시기에 매장에서 추출할 수 있도록 공급합니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-title reveal">
+      <span class="eyebrow">ROASTING PROCESS</span>
+      <h2>생두가 한 잔이 되기까지</h2>
+      <p>그래비티의 커피는 네 단계를 거쳐 매장에 도착합니다.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <div class="step__media"><img src="assets/img/s2.webp" alt="빛을 받아 빛나는 커피 원두" loading="lazy"></div>
+        <div>
+          <div class="step__num">01</div>
+          <h3>생두 선별</h3>
+          <p>로스팅은 좋은 생두를 고르는 일에서 시작합니다. 산지별 생두의 크기, 수분, 밀도를 살피고 깨지거나 상한 결점두는 손으로 골라냅니다.</p>
+        </div>
+      </article>
+      <article class="step reveal">
+        <div class="step__media"><img src="assets/img/roast.webp" alt="로스터 안에서 볶아지는 원두" loading="lazy"></div>
+        <div>
+          <div class="step__num">02</div>
+          <h3>로스팅</h3>
+          <p>원두마다 정해둔 프로파일에 맞춰 온도와 시간을 세밀하게 조절합니다. 향과 단맛, 산미의 균형이 가장 좋은 순간에 배출해 빠르게 식힙니다.</p>
+        </div>
+      </article>
+      <article class="step reveal">
+        <div class="step__media"><img src="assets/img/s3.webp" alt="잔에 떨어지는 에스프레소" loading="lazy"></div>
+        <div>
+          <div class="step__num">03</div>
+          <h3>커핑</h3>
+          <p>볶은 원두는 직접 맛보고 평가합니다. 향, 단맛, 산미, 바디감과 여운을 확인하고, 의도한 맛과 다르면 다음 로스팅에 바로 반영합니다.</p>
+        </div>
+      </article>
+      <article class="step reveal">
+        <div class="step__media"><img src="assets/img/bags.webp" alt="그래비티 원두 패키지" loading="lazy" style="object-fit:contain;padding:8%;background:radial-gradient(circle at 50% 60%,#3a2716,#140e0b)"></div>
+        <div>
+          <div class="step__num">04</div>
+          <h3>숙성 · 포장</h3>
+          <p>갓 볶은 원두가 맛이 안정될 때까지 충분히 쉬게 한 뒤 포장합니다. 그렇게 준비된 원두가 그래비티 매장과 여러분의 집으로 향합니다.</p>
+        </div>
       </article>
     </div>
   </div>
