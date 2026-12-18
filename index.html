@@ -128,7 +128,7 @@
   .reveal.is-in { opacity: 1; transform: none; }
 
   /* section 1 — menu (cream stage, white circles, drink spills out of the circle) */
-  .seam { position: relative; z-index: 80; height: 22vh; margin-top: -22vh; pointer-events: none;
+  .seam { position: relative; z-index: 80; height: calc(22vh + 3px); margin-top: -22vh; margin-bottom: -3px; pointer-events: none; /* runs 3px under the menu so no hairline shows at the join on 3x phones */
           background: linear-gradient(180deg, rgba(248,239,225,0) 0%, rgba(248,239,225,.55) 45%, #F8EFE1 100%); }
   #menu { background: #F8EFE1; color: #2B231C; padding: clamp(90px, 13vh, 140px) 0 clamp(90px, 12vh, 130px); text-align: center; }
   #menu .eyebrow { display: none; }
