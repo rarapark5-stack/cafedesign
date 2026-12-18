@@ -184,13 +184,15 @@
   .m5cup img { left: 591px; top: 305px; width: 310px; height: 248px; opacity: 0; transition: opacity 0s 1.1s; }
   .m5cup img.c2 { top: 306px; width: 309px; height: 239px; }
   .m5cup img.is-on { opacity: 1; z-index: 1; transition: opacity 1.1s ease-in-out; }   /* the new drink comes in over the old one, never see-through */
-  /* cake: sits up-right, its slate tucked behind the cup. Swaps slide sideways like the menu row (no fading) */
-  .m5cake { width: 600px; height: 450px; transform-origin: 0 0; }
-  .m5cake::before { content: ""; position: absolute; left: 8%; right: -2%; top: 62%; height: 46%; border-radius: 50%; background: radial-gradient(closest-side, rgba(70,50,30,.32), transparent); }
-  .m5cake img { left: 0; top: 0; transform: translateX(1400px); transition: none; }
-  .m5cake img.k1 { top: 18px; } .m5cake img.k2 { top: 9px; }
-  .m5cake img.is-on { transform: none; transition: transform 1.2s cubic-bezier(.65,0,.35,1); }
-  .m5cake img.is-out { transform: translateX(-1400px); transition: transform 1.2s cubic-bezier(.65,0,.35,1); }
+  /* cake: each one sits on the film's own slate, exactly as big and where it is in the PC photos (r1~r3).
+     The next cake slides in from the right; the old one only drifts a little to the left while it fades away. */
+  .m5cake { width: 1280px; height: 720px; }
+  .m5cake img { transform: translateX(520px); transition: none; }
+  .m5cake img.k1 { left: 796px; top: 179px; width: 376px; height: 273px; }
+  .m5cake img.k2 { left: 724px; top: 173px; width: 447px; height: 283px; }
+  .m5cake img.k3 { left: 738px; top: 166px; width: 433px; height: 289px; }
+  .m5cake img.is-on { z-index: 1; transform: none; transition: transform 1.2s cubic-bezier(.65,0,.35,1); }
+  .m5cake img.is-out { transform: translateX(-70px); opacity: 0; transition: transform .9s ease-in, opacity .8s ease-in; }
 
   /* mobile header buttons + drawer */
   .hd__icons { display: none; margin-left: auto; align-items: center; gap: 6px; }
@@ -506,7 +508,7 @@
 <div id="m5" aria-hidden="true">
   <div class="m5g" id="m5g">
     <img class="m5__bg" src="assets/img/m5_film.webp" width="1280" height="720" alt="">
-    <div class="m5l m5cake" id="m5cake"><img class="k1 is-on" src="assets/img/m5_cake1.webp" width="599" height="427" alt=""><img class="k2" src="assets/img/m5_cake2.webp" width="598" height="436" alt=""><img class="k3" src="assets/img/m5_cake3.webp" width="598" height="445" alt=""></div>
+    <div class="m5l m5cake" id="m5cake"><img class="k1 is-on" src="assets/img/m5_cake1.webp" alt=""><img class="k2" src="assets/img/m5_cake2.webp" alt=""><img class="k3" src="assets/img/m5_cake3.webp" alt=""></div>
     <div class="m5l m5cup" id="m5cup"><img class="is-on" src="assets/img/m5_filmcup.webp" alt=""><img class="c2" src="assets/img/m5_cup2.webp" alt=""><img src="assets/img/m5_filmcup.webp" alt=""></div>
   </div>
 </div>
@@ -719,24 +721,18 @@
     var floor = Math.max(c5.getBoundingClientRect().bottom, btn.getBoundingClientRect().bottom) + 10;
     var Z = Math.min(1.4, Math.max(1.15, floor / (vt + CUP.y * k)));
     var K2 = k * Z, ty2 = Z * vt;
-    var tx2 = 0.42 * vw - (CUP.x + CUP.w / 2) * K2;               /* cup centre ends at 42% of the width */
+    var tx2 = 0.5 * vw - 800 * K2;                                 /* pan right: film x 800 (cup's right side / cake) ends mid-screen */
     tx2 = Math.min(0, Math.max(vw - 1280 * K2, tx2));              /* the picture always covers the screen */
-    /* cake (600x450 box): right side, bleeding off the edge, its slate tucked behind the cup's rim, kept under the copy */
-    var cupTop = ty2 + CUP.y * K2, bottom = cupTop + 0.32 * CUP.h * K2;
-    var W = 0.66 * vw, top = Math.max(bottom - W * 0.75, sub.getBoundingClientRect().bottom + 8);
-    W = Math.min(W, (bottom - top) / 0.75);
-    var sx = vw * 1.14 - W;
-    P = { vw: vw, a: { x: vl, y: vt, k: k }, b: { x: tx2, y: ty2, k: K2 },
-          cake: { x: (sx - tx2) / K2, y: (bottom - W * 0.75 - ty2) / K2, s: W / 600 / K2 } };
+    P = { vw: vw, a: { x: vl, y: vt, k: k }, b: { x: tx2, y: ty2, k: K2 } };
     m5pose(lastE, lastZ);
   }
   function m5pose(e, zp) {
     if (!P) return;
     var a = P.a, b = P.b, x = a.x + (b.x - a.x) * zp, y = a.y + (b.y - a.y) * zp, K = a.k + (b.k - a.k) * zp;
     m5g.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + K.toFixed(5) + ')';
-    /* the cake slides in from just off-screen right */
-    var off = (1 - e) * ((P.vw - x) / K - P.cake.x + 20);
-    m5cake.style.transform = 'translate(' + (P.cake.x + off).toFixed(1) + 'px,' + P.cake.y.toFixed(1) + 'px) scale(' + P.cake.s.toFixed(4) + ')';
+    /* the cake slides in from just off-screen right onto the slate (film px; the left-most cake starts at x 724) */
+    var off = (1 - e) * Math.max(0, (P.vw - x) / K - 724 + 20);
+    m5cake.style.transform = 'translateX(' + off.toFixed(1) + 'px)';
   }
   function m5update(y, p5) {
     if (!mqM5.matches) return;
