@@ -59,6 +59,7 @@
   html body .hd .hd__nav a { left: 0 !important; top: 0 !important; } /* menu position is fixed by the layout; an old drag offset saved in the edit panel (x -900) pushed it off screen */
   @media (max-width: 1024px) { .hd__nav { gap: 32px; } }
   .hd__nav a { text-decoration: none; opacity: .85; transition: opacity .2s; }
+  html body .hd .hd__nav a { font-size: clamp(14px, calc(21 * var(--u)), 21px) !important; } /* menu text 21px on PC, shrinks from tablet width (1024px); same on the roasting page, stronger than saved edit-panel sizes */
   .hd__nav a:hover { opacity: 1; }
   .hd__cta { text-decoration: none; font-size: .9rem; font-weight: 600; padding: 10px 20px; border-radius: 999px;
              border: 1px solid var(--gold-soft); transition: background .25s, color .25s; white-space: nowrap; }
@@ -227,7 +228,7 @@
   .roast__copy { position: absolute; z-index: 2; left: clamp(20px, 8vw, 140px); right: 20px; top: 50%; translate: 0 -50%; }
   .roast__copy h2 { margin: 16px 0 0; font-size: clamp(2.4rem, calc(var(--t-roast) * var(--u)), calc(var(--t-roast) * 1.6px)); line-height: 1.12; letter-spacing: -.04em; font-weight: 800; }
   .roast__copy h2 em { font-style: normal; color: var(--gold); }
-  .roast__more { display: inline-flex; align-items: center; gap: 10px; margin-top: clamp(26px, 3.4vh, 40px); padding: 14px 30px; border-radius: 999px; border: 1px solid rgba(244,239,230,.55);
+  .roast__more { display: inline-flex; align-items: center; gap: 10px; margin-top: clamp(26px, 3.4vh, 40px); padding: 13px 28px; border-radius: 6px; border: 1.5px solid rgba(244,239,230,.75); /* square, same as the other line buttons */
     color: #F4EFE6; text-decoration: none; font-weight: 600; font-size: 1rem; transition: background .25s, color .25s, border-color .25s; }
   .roast__more::after { content: "→"; color: var(--gold); transition: transform .25s, color .25s; }
   .roast__more:hover { background: var(--gold); border-color: var(--gold); color: #1C1611; }
@@ -312,6 +313,10 @@
     .ft__sns { gap: 14px; } .ft__sns a { width: 46px; height: 46px; } .ft__sns svg { width: 22px; height: 22px; }
     .ft__info { margin-top: 36px; padding: 0 20px; gap: 8px 22px; } .ft__info span { white-space: normal; }
     .ft__links { margin-top: 36px; gap: 22px; } .ft__copy { margin-top: 36px; padding: 0 20px; }
+    /* phones: footer left aligned (same as the roasting page) */
+    .ft { text-align: left; padding-left: 24px; padding-right: 24px; }
+    .ft__sns, .ft__info, .ft__links { justify-content: flex-start; }
+    .ft__info { flex-direction: column; padding: 0; gap: 6px; } .ft__copy { padding: 0; }
   }
 
   @media (max-width: 768px) { /* phones: menu moves into the ☰ button */
