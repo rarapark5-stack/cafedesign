@@ -109,7 +109,7 @@
   /* store finder — map on the left, store search list on the right */
   .sf { display: grid; grid-template-columns: minmax(0, 1fr) 420px; height: calc(100vh - 76px); height: calc(100dvh - 76px); min-height: 640px; margin-top: 76px; background: #E9E4DC; }
   .sf__map { position: relative; min-height: 320px; background: #E9E4DC; }
-  #map { position: absolute; inset: 0; }
+  #map { position: absolute !important; inset: 0; width: 100%; height: 100%; } /* Naver map sets position: relative on its box, which made it 0px tall */
   .sf__note { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: #5B4E42; font-size: .95rem; line-height: 1.7; }
   .sf__note b { display: block; color: var(--ink); font-size: 1.05rem; }
   .sf__panel { display: flex; flex-direction: column; min-height: 0; background: #FBF8F3; color: var(--ink); box-shadow: -8px 0 24px rgba(0,0,0,.12); z-index: 5; }
@@ -500,12 +500,12 @@ var STORES = [
     ready('naver');
   };
   /* key missing or not registered for this address → preview map */
-  window.navermap_authFailure = function () { if (map && kind === 'naver') { map.destroy && map.destroy(); map = null; kind = ''; $('map').innerHTML = ''; } previewMap(); };
+  window.navermap_authFailure = function () { console.warn('네이버 지도 인증 실패: 네이버 클라우드 콘솔의 웹 서비스 URL에 지금 주소(' + location.origin + ')가 등록돼 있는지 확인하세요.'); if (map && kind === 'naver') { try { map.destroy(); } catch (e) {} map = null; kind = ''; $('map').innerHTML = ''; } previewMap(); };
 
   function load(src, cb, onerr) { var s = document.createElement('script'); s.src = src; s.onload = cb; s.onerror = onerr || failed; document.head.appendChild(s); }
   function failed() { note.innerHTML = '<div><b>지도를 불러오지 못했어요</b>인터넷 연결을 확인해 주세요. 오른쪽 목록의 ‘네이버 지도에서 길찾기’는 그대로 쓸 수 있어요.</div>'; }
   function previewMap() {
-    if (kind) return;
+    if (kind || previewMap.busy) return; previewMap.busy = true;
     var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
     load('https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js', function () {
       map = L.map('map', { zoomControl: true, scrollWheelZoom: true }).setView([36.8, 127.1], 11);
@@ -516,7 +516,13 @@ var STORES = [
   }
 
   render(false);
-  if (NAVER_MAP_KEY) load('https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' + encodeURIComponent(NAVER_MAP_KEY) + '&callback=initNaverMap', null, previewMap);
+  /* Naver calls its callback before `naver` exists, so wait for the script itself to finish; never wait forever */
+  if (NAVER_MAP_KEY) {
+    load('https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' + encodeURIComponent(NAVER_MAP_KEY), function () {
+      try { if (window.naver && naver.maps && naver.maps.Map) window.initNaverMap(); else previewMap(); } catch (e) { previewMap(); }
+    }, previewMap);
+    setTimeout(function () { if (!kind) previewMap(); }, 8000);
+  }
   else previewMap();
 })();
 </script>
