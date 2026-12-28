@@ -382,10 +382,17 @@
       lat(위도)·lng(경도)는 네이버 지도에서 매장을 찾아 우클릭 → '좌표 복사'로 얻을 수 있어요. */
 var NAVER_MAP_KEY = '66clm5i7ne';
 var STORES = [
-  { name: '그래비티 신방통정점', region: '충남', addr: '충남 천안시 동남구 통정2길 6-29', tel: '000-0000-0000', lat: 36.7935, lng: 127.1340 },
-  { name: '그래비티 천안 ○○점 (예시)', region: '충남', addr: '충남 천안시 서북구 불당동 (주소 입력 예정)', tel: '000-0000-0000', lat: 36.8128, lng: 127.1105 },
-  { name: '그래비티 아산 ○○점 (예시)', region: '충남', addr: '충남 아산시 배방읍 (주소 입력 예정)', tel: '000-0000-0000', lat: 36.7765, lng: 127.0585 },
-  { name: '그래비티 ○○점 (예시)', region: '경기', addr: '경기 평택시 (주소 입력 예정)', tel: '000-0000-0000', lat: 37.0560, lng: 127.0530 }
+  /* 공개된 자료(지도·맛집 사이트)에서 찾은 '그래비티' 매장. 실제 가맹점이 맞는지 확인 필요.
+     lat/lng 는 대략 위치이고, 네이버 콘솔에서 Geocoding 을 켜면 주소로 정확한 위치를 자동으로 찾습니다. */
+  { name: '그래비티 신방통정점', region: '충남', addr: '충남 천안시 동남구 통정2길 6-29', tel: '', lat: 36.7935, lng: 127.1340 },
+  { name: '신불당 그래비티', region: '충남', addr: '충남 천안시 서북구 불당30길 13', tel: '041-553-8409', lat: 36.8157, lng: 127.1069 },
+  { name: '그래비티 서정점', region: '경기', addr: '경기 평택시 서정역로36번길 92 1층', tel: '031-611-4652', lat: 37.0583, lng: 127.0560 },
+  { name: '카페그래비티 소사벌점', region: '경기', addr: '경기 평택시 만세로 1729', tel: '031-656-0250', lat: 36.9960, lng: 127.1090 },
+  { name: '그래비티 맘시티점', region: '경기', addr: '경기 평택시 새말로27번길 17 1층', tel: '031-664-7779', lat: 37.0050, lng: 127.1035 },
+  { name: '카페그래비티 현촌점', region: '경기', addr: '경기 평택시 현촌4길 2-26', tel: '031-654-4934', lat: 36.9925, lng: 127.0935 },
+  { name: '그래비티 오성점', region: '경기', addr: '경기 평택시 오성면 당거1길 6-4', tel: '031-683-2344', lat: 37.0010, lng: 126.9560 },
+  { name: '그래비티 지제역점', region: '경기', addr: '경기 평택시 모산영신1길 77', tel: '', lat: 37.0180, lng: 127.0745 },
+  { name: '그래비티 안성점', region: '경기', addr: '경기 안성시 금광면 금광리 174-6', tel: '', lat: 36.9940, lng: 127.3350 }
 ];
 
 (function () {
@@ -393,7 +400,7 @@ var STORES = [
   var listEl = $('sfList'), countEl = $('sfCount'), regionsEl = $('sfRegions'), q = $('sfQ'), note = $('mapNote');
   var region = '전체', active = -1, map = null, kind = '', markers = [];
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var naverLink = function (s) { return 'https://map.naver.com/p/search/' + encodeURIComponent(s.addr.indexOf('예정') > -1 ? s.name : s.addr); };
+  var naverLink = function (s) { return 'https://map.naver.com/p/search/' + encodeURIComponent(s.addr.indexOf('예정') > -1 ? s.name : s.name.replace(/^카페/, '') + ' ' + s.addr.split(' ').slice(0, 2).join(' ')); };
   var pinHtml = function (s, i) { return '<div class="pin' + (i === active ? ' is-on' : '') + '" data-i="' + i + '"><span></span><i>G</i>' + (i === active ? '<em class="pin__label">' + esc(s.name) + '</em>' : '') + '</div>'; };
 
   /* region tabs */
@@ -498,7 +505,22 @@ var STORES = [
     map = new naver.maps.Map('map', { center: new naver.maps.LatLng(36.8, 127.1), zoom: 11, zoomControl: true,
       zoomControlOptions: { position: naver.maps.Position.TOP_LEFT, style: naver.maps.ZoomControlStyle.SMALL } });
     ready('naver');
+    geocodeAll();
   };
+  /* exact pins from the addresses (needs 'Geocoding' turned on for this key in the Naver Cloud console; otherwise the rough lat/lng above stay) */
+  function geocodeAll() {
+    if (!(naver.maps.Service && naver.maps.Service.geocode)) return;
+    var left = STORES.length, moved = false;
+    STORES.forEach(function (s) {
+      try {
+        naver.maps.Service.geocode({ query: s.addr }, function (status, res) {
+          var a = status === naver.maps.Service.Status.OK && res && res.v2 && res.v2.addresses && res.v2.addresses[0];
+          if (a) { s.lat = Number(a.y); s.lng = Number(a.x); moved = true; }
+          if (--left === 0 && moved && kind === 'naver') render(true);
+        });
+      } catch (e) { left--; }
+    });
+  }
   /* key missing or not registered for this address → preview map */
   window.navermap_authFailure = function () { console.warn('네이버 지도 인증 실패: 네이버 클라우드 콘솔의 웹 서비스 URL에 지금 주소(' + location.origin + ')가 등록돼 있는지 확인하세요.'); if (map && kind === 'naver') { try { map.destroy(); } catch (e) {} map = null; kind = ''; $('map').innerHTML = ''; } previewMap(); };
 
@@ -518,7 +540,7 @@ var STORES = [
   render(false);
   /* Naver calls its callback before `naver` exists, so wait for the script itself to finish; never wait forever */
   if (NAVER_MAP_KEY) {
-    load('https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' + encodeURIComponent(NAVER_MAP_KEY), function () {
+    load('https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' + encodeURIComponent(NAVER_MAP_KEY) + '&submodules=geocoder', function () {
       try { if (window.naver && naver.maps && naver.maps.Map) window.initNaverMap(); else previewMap(); } catch (e) { previewMap(); }
     }, previewMap);
     setTimeout(function () { if (!kind) previewMap(); }, 8000);
