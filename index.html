@@ -20,7 +20,7 @@
   :root, .sw-root {
     --sw-bg: #0A0807; --sw-ink: #F4EFE6; --sw-ink-soft: #A39886; --sw-accent: #D9A441;
     --gold: #F5962F;
-    --t-c1: 78; --t-c1-top: 50.9;
+    --t-c1: 78; --t-c1-s: 26; --t-c1-top: 50.9;
     --t-c2-h: 67; --t-c2-p: 18; --t-c2-left: 18.75; --t-c2-top: 52.9;
     --t-info: 19.2; --t-info-left: 44.1; --t-info-w: 29.8; --t-info-top: 30.6; --t-info-h: 31;
     --t-c5-h: 59.5; --t-c5-p: 20.2; --t-c5-left: 18.8; --t-c5-top: 50;
@@ -97,8 +97,11 @@
   @media (max-aspect-ratio: 1/1) { #beanfull { object-position: 60% 50%; } }
 
   #hc { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
-  .c1 { position: absolute; left: 0; right: 0; top: calc(var(--t-c1-top) * 1%); translate: 0 -50%; text-align: center; font-size: clamp(28px, calc(var(--t-c1) * var(--u)), calc(var(--t-c1) * 1.6px));
-        font-weight: 600; letter-spacing: -.01em; line-height: 1.2; will-change: transform, opacity, filter; }
+  .c1 { position: absolute; left: 0; right: 0; top: calc(var(--t-c1-top) * 1%); translate: 0 -50%; text-align: center; will-change: transform, opacity, filter; }
+  .c1 h1 { margin: 0; font-size: clamp(28px, calc(var(--t-c1) * var(--u)), calc(var(--t-c1) * 1.6px)); font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+  .c1 p { margin: .9em 0 0; font-size: clamp(16px, calc(var(--t-c1-s) * var(--u)), calc(var(--t-c1-s) * 1.6px)); font-weight: 400; letter-spacing: -.01em; line-height: 1.5; color: #E4DCD0; }
+  .c1 .mbr { display: none; }
+  @media (max-width: 860px) { .c1 h1 { font-size: min(12vw, 64px); } .c1 p { font-size: clamp(15px, 4.2vw, 22px); } .c1 .mbr { display: inline; } }
   .gold { color: var(--gold); }
   .c2 { position: absolute; left: calc(var(--t-c2-left) * 1vw); top: calc(var(--t-c2-top) * 1%); translate: 0 -50%; opacity: 0; }
   .c2 h2 { margin: 0; font-size: clamp(30px, calc(var(--t-c2-h) * var(--u)), calc(var(--t-c2-h) * 1.6px)); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
@@ -523,7 +526,10 @@
 </div>
 
 <div id="hc">
-  <div class="c1" id="c1"><span class="gold">최고의 커피</span>를 찾았다</div>
+  <div class="c1" id="c1">
+    <h1>당신을 <br class="mbr"><span class="gold">끌어당기는</span> 커피.</h1>
+    <p>직접 로스팅한 스페셜티 한 잔, 그래비티</p>
+  </div>
   <div class="c2" id="c2">
     <h2>최고등급의<br><span class="gold">스페셜티</span></h2>
     <p>최고의 장비와 실력으로 직접 로스팅하여<br>고객분들께 제공합니다.</p>
@@ -646,7 +652,7 @@
   <p class="ft__copy">Copyright © GRAVITY COFFEE ROASTERS. All Rights Reserved</p>
 </footer>
 
-<script src="tweaks.js?v=20261124a"></script>
+<script src="tweaks.js?v=20261229a"></script>
 <script src="scrub-engine.js"></script>
 <script>
 (function () {
@@ -932,6 +938,6 @@
   var tr = $('track'); tr.innerHTML += tr.innerHTML;
 })();
 </script>
-<script src="tweaks-panel.js"></script>
+<script src="tweaks-panel.js?v=20261229a"></script>
 </body>
 </html>

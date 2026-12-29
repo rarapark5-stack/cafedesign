@@ -16,7 +16,9 @@
   var GOLD = { tag: 'span', cls: 'gold' };
   var ITEMS = [
     { g: '첫 화면 (장면 1)', jump: 's1' },
-    { id: 'c1', l: '첫 문구 · 최고의 커피를 찾았다', sel: '#c1', text: 'html', hl: GOLD, v: '--t-c1' },
+    { id: 'c1', l: '글씨 묶음 (메인+서브 함께 이동)', sel: '#c1', text: false, only: ['al', 'x', 'y'] },
+    { id: 'c1h', l: '메인 카피', sel: '#c1 h1', text: 'html', hl: GOLD, v: '--t-c1' },
+    { id: 'c1s', l: '서브 카피', sel: '#c1 p', text: 'html', v: '--t-c1-s' },
     { g: '장면 2 · 스페셜티', jump: 's2' },
     { id: 'c2', l: '글씨 묶음 (제목+설명 함께 이동)', sel: '#c2', text: false, only: ['al', 'x', 'y'] },
     { id: 'c2h', l: '큰 제목', sel: '#c2 h2', text: 'html', hl: GOLD, v: '--t-c2-h' },
