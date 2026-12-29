@@ -40,9 +40,6 @@ window.GRAVITY_TWEAKS = {
     }
   },
   "mo": {
-    "c1": {
-      "size": 50.5
-    },
     "c2h": {
       "size": 50
     },
@@ -93,7 +90,6 @@ window.GRAVITY_TWEAKS = {
     "mH": "PREMIUM COFFEE & DESSERT",
     "mEy": "premium coffee & dessert",
     "ftA": "*그래비티 본점*\n충남 천안시 동남구 통정2길 6-29",
-    "c1": "*최고의 커피*를\n찾았다",
     "c5p": "",
     "mCt": "아인슈페너 커피\n연유크림 라떼\n민트초코 라떼\n콜드브루\n딸기 라떼\n히말라야 슈페너\n당근 케이크\n딸기 생크림 케이크\n초콜릿 케이크\n생크림 롤\n바스크 치즈케이크\n티라미수"
   }
